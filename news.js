@@ -1,82 +1,82 @@
 window.NEWS = [
   {
-    id: "openai-anthropic-pqc-2026-12-06",
-    cat: "AI & Cybersecurity",
-    date: "2026-12-06",
-    title: "OpenAI and Anthropic advance post-quantum timelines after unreleased models surface classical crypto weaknesses",
-    summary: "Researchers at the two labs, working separately while testing models not yet released, identified mathematical weaknesses in some cryptography currently used to protect internet traffic. They notified US authorities, stressed that the issues pose no immediate public threat and leave NIST post-quantum standards intact, and moved their internal migrations forward to the first half of 2027, with critical systems earlier.",
-    why: "Demonstrates that AI-assisted cryptanalysis is already tightening practical timelines for classical public-key systems ahead of large-scale quantum hardware."
-  },
-  {
-    id: "uk-proqure-phase1-2026-12",
-    cat: "Quantum Computing",
-    date: "2026-12-06",
-    title: "UK ProQure Phase 1 awards more than £140 million for multi-architecture quantum testbeds",
-    summary: "The UK government selected 11 firms, including Quantinuum (with Nu Quantum and Riverlane), IonQ (256-qubit OCTET), Rigetti (108-qubit chiplet system) and others spanning trapped-ion, superconducting, photonic and silicon-spin approaches. Contracts support UK-based test platforms for error correction, benchmarking and scaling evaluation as a step toward later fault-tolerant systems and post-2030 public procurement.",
-    why: "Signals coordinated public investment in competing qubit modalities to build independent evaluation capacity for future large-scale quantum computers."
-  },
-  {
-    id: "minimax-m4-launch-2026-12",
-    cat: "AI Models",
-    date: "2026-12-05",
-    title: "MiniMax launches M4, a 2.74-trillion-parameter multimodal MoE aimed at non-Nvidia hardware",
-    summary: "The company released its flagship model with 66 billion active parameters per token, a 1-million-token context window and native multimodal inputs. It is available via API at $0.80 per million input tokens and $3.10 per million output tokens; open weights are promised later. Reports highlight strong results among Chinese open-weight models and efficient serving on domestic accelerators such as Huawei Ascend.",
-    why: "Illustrates continued rapid progress on cost-efficient, high-context models optimised for diverse hardware beyond leading US GPUs."
-  },
-  {
-    id: "qwen4-35b-a3b-open-2026-12",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "Alibaba open-sources Qwen4-35B-A3B multimodal mixture-of-experts model",
-    summary: "Released under Apache 2.0, the model has 35 billion total parameters with roughly 3 billion active per token and a native 1-million-token context. It supports multimodal use and is positioned for efficient local or specialised deployment, joining recent open-weight releases with day-zero tooling support.",
-    why: "Expands the set of high-context open multimodal models that researchers and developers can run or fine-tune without relying solely on closed APIs."
-  },
-  {
-    id: "microsoft-mai-transcribe-25-2026-12",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "Microsoft ships MAI Transcribe 2.5 with lower error rates and faster diarization",
-    summary: "The speech model covers 65 languages at $0.10 per hour of audio, accepts up to 10,000 bias keywords, and reports a 23% relative reduction in word error rate versus its predecessor. It can process an hour of audio in under six seconds with improved speaker separation and word-level timing.",
-    why: "Shows ongoing gains in specialised, low-cost models for high-volume transcription tasks outside general-purpose language models."
-  },
-  {
-    id: "fantasticml-agents-2026-12",
-    cat: "AI Research",
-    date: "2026-12-06",
-    title: "FantasticML benchmark shows agents beating human methods on most ML research tasks",
-    summary: "A Berkeley-led team reported that at least one frontier agent surpassed the best published human method on 45 of 48 expert-verified machine-learning research tasks spanning multiple subfields. Expert review noted that most strong results combined existing techniques rather than introducing entirely new mechanisms, with scores often remaining moderate.",
-    why: "Highlights that agents are becoming competitive on structured research workflows while also underscoring the importance of expert verification and novelty assessment."
-  },
-  {
-    id: "freehand-harness-2026-12",
-    cat: "AI Research",
-    date: "2026-12-06",
-    title: "Lightweight Freehand agent harness outperforms vendor frameworks at lower cost",
-    summary: "Researchers introduced a minimal harness that supplies little more than a shell, model-controlled memory and a usage meter. Across comparisons with OpenAI, Anthropic and Google frontier models it scored higher than each vendor’s own harness in all 11 settings while averaging roughly half the cost per task.",
-    why: "Suggests that simpler, model-directed scaffolding can sometimes deliver better results than more elaborate proprietary agent frameworks on coding-style work."
-  },
-  {
-    id: "doordash-ai-tools-breach-2026-12",
-    cat: "Cybersecurity",
-    date: "2026-12-06",
-    title: "DoorDash discloses AI-assisted intrusion that reached customer and Dasher contact data",
-    summary: "The company said unauthorised actors used automated AI tools to access systems between late October and late November, obtaining primarily contact information such as names, emails, phone numbers and delivery addresses for a subset of users in several countries. Passwords and payment details were not reported as taken.",
-    why: "Illustrates how AI tooling is already appearing in real-world intrusions that target large consumer platforms and personal data."
-  },
-  {
-    id: "monash-ivf-breach-2026-12",
-    cat: "Cybersecurity",
-    date: "2026-12-05",
-    title: "Monash IVF reports breach exposing patient health, treatment and some financial details",
-    summary: "The Australian fertility provider identified unauthorised access in early December via social engineering and a website vulnerability. Copied data for some individuals may include health and treatment records, names, contact details, dates of birth, government identifiers such as Medicare numbers, and bank or financial information. Clinics continue normal operations and stored biological material was unaffected.",
-    why: "Underscores persistent risks to highly sensitive health data even when operational clinical systems remain intact."
-  },
-  {
-    id: "nsa-tech-pqc-push-2026-12",
+    id: "security-experts-pqc-2026-12-07",
     cat: "Cybersecurity & Quantum",
+    date: "2026-12-07",
+    title: "Security experts urge organisations to accelerate post-quantum migration after NSA and tech warnings",
+    summary: "Following the NSA advisory and the joint statement from major technology companies, security practitioners emphasised that AI-driven mathematical progress has shortened the practical window for replacing classical public-key cryptography. Experts highlighted the ongoing risk of harvest-now-decrypt-later attacks and recommended treating inventory and crypto-agility as immediate priorities rather than waiting for a single migration deadline.",
+    why: "Reinforces that the combination of quantum risk and AI-assisted cryptanalysis is now treated as an active planning driver by industry and government."
+  },
+  {
+    id: "black-forest-flung-8b-2026-12",
+    cat: "AI Models",
     date: "2026-12-06",
-    title: "Industry joint statement and NSA guidance accelerate post-quantum cryptography planning",
-    summary: "After private AI-lab disclosures, the NSA urged national-security system owners and vendors to speed migration to NIST post-quantum standards. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle issued a supporting statement. Several firms, including Cloudflare, have brought internal readiness targets forward.",
-    why: "Combines AI-driven findings with existing quantum-risk planning, compressing the practical window for long-lived cryptographic dependencies."
+    title: "Black Forest Labs releases FLUNG 8B, its first flow-based language model",
+    summary: "The lab behind the FLUX image models open-sourced a 7.9-billion-parameter flow transformer that drafts 128 tokens at once as noise and refines them in parallel, generating up to 6.5 tokens per forward pass. The model is released under a non-commercial research licence and reports solid scores on GSM8K, HumanEval and MATH.",
+    why: "Explores an alternative generation paradigm to standard autoregressive decoding and adds another open research artefact from a well-known multimodal lab."
+  },
+  {
+    id: "ai2-molmo3-dr-tulu",
+    cat: "AI Research",
+    date: "2026-12-07",
+    title: "Ai2 releases Molmo 3 with 3D understanding and an open deep-research agent",
+    summary: "The Allen Institute for AI published Molmo 3, an open vision-language model family that adds 3D perception, visual grounding and spatial reasoning. It also released DR Tulu 2, a fully open 4-billion-parameter deep research agent trained in simulated search environments generated by its own DR-Anything framework.",
+    why: "Continues the trend of fully open, specialised agents and multimodal models that researchers can inspect and extend."
+  },
+  {
+    id: "ibm-agent-architecture-neurips",
+    cat: "AI Research",
+    date: "2026-12-06",
+    title: "IBM NeurIPS paper shows agent architecture can shift performance by up to 12 points",
+    summary: "A controlled study tested five agent architectures crossed with five backbone models across six benchmarks spanning software engineering, customer service, deep research and personal assistance. Within a fixed backbone, architecture choice moved results by as much as 12 percentage points, though the choice of backbone model still dominated overall performance. The team released the harness and traces.",
+    why: "Provides quantitative evidence that scaffolding design is a first-order factor for agent reliability, not merely a secondary detail."
+  },
+  {
+    id: "nadella-cost-outcome-frontier",
+    cat: "AI Models",
+    date: "2026-12-07",
+    title: "Satya Nadella frames the next AI race as the cost-to-outcome frontier",
+    summary: "The Microsoft CEO argued that capability gains must be matched by work on matching the right level of intelligence to each task. He cited examples where cheaper specialised or open-weight models matched frontier performance on narrow benchmarks at a fraction of the cost, and said many real-world workflows do not require the largest models.",
+    why: "Highlights the growing industry focus on efficiency and selective use of intelligence rather than blanket scaling."
+  },
+  {
+    id: "google-cellgemma-cancer",
+    cat: "AI for Science",
+    date: "2026-12-07",
+    title: "DeepMind introduces CellGemma for predicting cellular responses in cancer research",
+    summary: "Google DeepMind released CellGemma, a model designed to forecast how cells react to interventions. The work continues the lab’s pattern of domain-specific scientific models and is positioned to accelerate aspects of cancer research, though public benchmark details remain limited.",
+    why: "Adds another specialised science model to the growing set of AI tools aimed at biological discovery."
+  },
+  {
+    id: "openai-poincare-lean",
+    cat: "AI Research",
+    date: "2026-12-07",
+    title: "Reports claim an OpenAI model disproved the generalised Poincaré conjecture with Lean verification",
+    summary: "Secondary reports indicate that an OpenAI model produced a proof approach to the generalised Poincaré conjecture, with one component formally verified in Lean. The claim has not yet been independently confirmed by the broader mathematics community.",
+    why: "If validated, it would mark another instance of frontier models contributing machine-checkable results on open mathematical problems."
+  },
+  {
+    id: "tpuv7-kimi-performance",
+    cat: "AI Infrastructure",
+    date: "2026-12-07",
+    title: "SemiAnalysis reports TPUv7 competitive with GB200 on Kimi K3.1 Pro cost-performance",
+    summary: "A new TPUv7 submission running Kimi K3.1 Pro was reported to reach more than twice the performance per dollar of the GB200 NVL72 configuration. The result adds to the ongoing comparison of custom AI accelerators versus leading GPU systems on large-model workloads.",
+    why: "Illustrates continued competition in AI hardware efficiency as model sizes and serving costs remain central concerns."
+  },
+  {
+    id: "gait-foundation-model",
+    cat: "AI for Science",
+    date: "2026-12-07",
+    title: "Nature Medicine paper describes a gait foundation model predicting nearly 1,900 health traits",
+    summary: "Researchers published a model that learns embeddings from 3D skeletal motion and outperforms classic stride and cadence features at predicting age, BMI, visceral fat and hundreds of other traits. The work suggests that everyday movement data can carry substantial health signal when processed by modern foundation models.",
+    why: "Demonstrates how foundation-model techniques are extending into continuous physiological signals beyond text and images."
+  },
+  {
+    id: "openrouter-tinsel-alpha",
+    cat: "AI Models",
+    date: "2026-12-07",
+    title: "OpenRouter launches free stealth model aimed at high-volume coding and tool use",
+    summary: "A small unnamed model called tinsel-alpha appeared on OpenRouter with a one-million-token context window. It is positioned for focused code edits, tool calling and document extraction rather than general conversation, and is currently offered free for high-volume use.",
+    why: "Adds another specialised, low-cost option for agentic coding workflows that do not require the largest frontier models."
   }
 ];
