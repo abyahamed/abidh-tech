@@ -1,82 +1,82 @@
 window.NEWS = [
   {
-    id: "openai-anthropic-crypto-2026-12-06",
+    id: "openai-anthropic-pqc-2026-12-06",
     cat: "AI & Cybersecurity",
     date: "2026-12-06",
-    title: "OpenAI and Anthropic confirm unreleased models found weaknesses in some classical cryptography",
-    summary: "The two labs issued a joint statement that researchers testing unreleased models independently identified mathematical weaknesses in some cryptography protecting internet traffic. They reported the findings to US authorities, emphasised there is no immediate public threat, and stated that NIST post-quantum standards are unaffected. Both companies are advancing their own post-quantum migration targets to the first half of 2027.",
-    why: "Shows AI-assisted cryptanalysis is already influencing classical public-key timelines, independent of future quantum hardware."
+    title: "OpenAI and Anthropic advance post-quantum timelines after unreleased models surface classical crypto weaknesses",
+    summary: "Researchers at the two labs, working separately while testing models not yet released, identified mathematical weaknesses in some cryptography currently used to protect internet traffic. They notified US authorities, stressed that the issues pose no immediate public threat and leave NIST post-quantum standards intact, and moved their internal migrations forward to the first half of 2027, with critical systems earlier.",
+    why: "Demonstrates that AI-assisted cryptanalysis is already tightening practical timelines for classical public-key systems ahead of large-scale quantum hardware."
   },
   {
-    id: "nsa-pqc-acceleration-2026-12",
-    cat: "Cybersecurity & Quantum",
+    id: "uk-proqure-phase1-2026-12",
+    cat: "Quantum Computing",
     date: "2026-12-06",
-    title: "NSA and major tech firms call for faster post-quantum migration after AI disclosures",
-    summary: "Following private disclosures from frontier AI labs, the NSA urged immediate acceleration of the transition to NIST post-quantum standards for national security systems. A joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle endorsed the guidance. Cloudflare has moved its full post-quantum readiness target forward from 2029 to 2027.",
-    why: "Combines AI-driven findings with existing quantum risk, shortening practical planning windows for long-lived cryptographic dependencies."
+    title: "UK ProQure Phase 1 awards more than £140 million for multi-architecture quantum testbeds",
+    summary: "The UK government selected 11 firms, including Quantinuum (with Nu Quantum and Riverlane), IonQ (256-qubit OCTET), Rigetti (108-qubit chiplet system) and others spanning trapped-ion, superconducting, photonic and silicon-spin approaches. Contracts support UK-based test platforms for error correction, benchmarking and scaling evaluation as a step toward later fault-tolerant systems and post-2030 public procurement.",
+    why: "Signals coordinated public investment in competing qubit modalities to build independent evaluation capacity for future large-scale quantum computers."
   },
   {
-    id: "nist-pqc-phaseout-2026-12",
-    cat: "Cybersecurity & Quantum",
+    id: "minimax-m4-launch-2026-12",
+    cat: "AI Models",
     date: "2026-12-05",
-    title: "NIST reaffirms post-quantum standards while planning faster retirement of vulnerable algorithms",
-    summary: "After reviewing recent AI-related lattice work, NIST confirmed confidence in its current ML-KEM and ML-DSA standards and said it will publish a more aggressive timeline for retiring quantum-vulnerable algorithms. The agency advised organisations to prioritise critical and high-risk systems for migration.",
-    why: "Provides regulatory clarity that existing PQC standards remain the recommended path while classical algorithm lifetimes are being shortened."
+    title: "MiniMax launches M4, a 2.74-trillion-parameter multimodal MoE aimed at non-Nvidia hardware",
+    summary: "The company released its flagship model with 66 billion active parameters per token, a 1-million-token context window and native multimodal inputs. It is available via API at $0.80 per million input tokens and $3.10 per million output tokens; open weights are promised later. Reports highlight strong results among Chinese open-weight models and efficient serving on domestic accelerators such as Huawei Ascend.",
+    why: "Illustrates continued rapid progress on cost-efficient, high-context models optimised for diverse hardware beyond leading US GPUs."
   },
   {
-    id: "agent-benchmark-ml-2026-12",
+    id: "qwen4-35b-a3b-open-2026-12",
+    cat: "AI Models",
+    date: "2026-12-06",
+    title: "Alibaba open-sources Qwen4-35B-A3B multimodal mixture-of-experts model",
+    summary: "Released under Apache 2.0, the model has 35 billion total parameters with roughly 3 billion active per token and a native 1-million-token context. It supports multimodal use and is positioned for efficient local or specialised deployment, joining recent open-weight releases with day-zero tooling support.",
+    why: "Expands the set of high-context open multimodal models that researchers and developers can run or fine-tune without relying solely on closed APIs."
+  },
+  {
+    id: "microsoft-mai-transcribe-25-2026-12",
+    cat: "AI Models",
+    date: "2026-12-06",
+    title: "Microsoft ships MAI Transcribe 2.5 with lower error rates and faster diarization",
+    summary: "The speech model covers 65 languages at $0.10 per hour of audio, accepts up to 10,000 bias keywords, and reports a 23% relative reduction in word error rate versus its predecessor. It can process an hour of audio in under six seconds with improved speaker separation and word-level timing.",
+    why: "Shows ongoing gains in specialised, low-cost models for high-volume transcription tasks outside general-purpose language models."
+  },
+  {
+    id: "fantasticml-agents-2026-12",
     cat: "AI Research",
     date: "2026-12-06",
-    title: "AI agents outperform human methods on majority of machine-learning research tasks in new benchmark",
-    summary: "A Berkeley-led team reported that at least one AI agent beat the best human method on 45 of 48 machine-learning research tasks. Expert review found some meaningful improvements, though most leading approaches combined existing techniques rather than inventing entirely new ones.",
-    why: "Indicates frontier agents are becoming competitive at structured research workflows, raising both productivity and verification questions."
+    title: "FantasticML benchmark shows agents beating human methods on most ML research tasks",
+    summary: "A Berkeley-led team reported that at least one frontier agent surpassed the best published human method on 45 of 48 expert-verified machine-learning research tasks spanning multiple subfields. Expert review noted that most strong results combined existing techniques rather than introducing entirely new mechanisms, with scores often remaining moderate.",
+    why: "Highlights that agents are becoming competitive on structured research workflows while also underscoring the importance of expert verification and novelty assessment."
   },
   {
-    id: "minimax-m41-opus-gap",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "MiniMax develops M4.1 aimed at narrowing the gap with Claude Opus 5.5",
-    summary: "MiniMax is training M4.1 and a companion flash model, with reports that the company expects M4.1 to reduce the performance difference versus Claude Opus 5.5. Current MiniMax M4 pricing sits at $0.80 per million input tokens and $3.10 per million output tokens.",
-    why: "Continues the rapid iteration cycle among open and specialised model providers competing on both capability and cost."
-  },
-  {
-    id: "gemini-neon-caching-fix",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "Gemini 4 Neon caching issues substantially reduced after launch-week problems",
-    summary: "Independent analysis reported that cache-miss rates for Gemini 4 Neon in Antigravity fell from roughly 80% of running cost in the first week to about 40%. Google has also enabled instant quota-tier upgrades for the Gemini API.",
-    why: "Serving efficiency and caching behaviour remain critical cost and latency levers for production AI workloads."
-  },
-  {
-    id: "microsoft-mai-transcribe-2-5",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "Microsoft releases MAI Transcribe 2.5 with lower error rates and speaker diarization",
-    summary: "The speech recognition model supports 65 languages at $0.10 per hour of audio, accepts up to 10,000 bias keywords per request, and reports a 23% reduction in word error rate versus its predecessor. It can transcribe an hour of audio in under six seconds, with improved speaker diarization.",
-    why: "Shows continued specialisation and cost-performance gains in domain-specific models beyond general-purpose LLMs."
-  },
-  {
-    id: "qwen4-open-moe",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "Qwen open-sources Qwen4-35B-A3B multimodal mixture-of-experts model",
-    summary: "The Apache 2.0 model has 35 billion total parameters with 3 billion active per token and a native 1-million-token context window. It joins a series of recent open-weight releases focused on efficient multimodal capability.",
-    why: "Expands the pool of high-context open multimodal models available for research and specialised applications."
-  },
-  {
-    id: "agent-harmbench-increase",
-    cat: "AI Safety",
-    date: "2026-12-06",
-    title: "AI agents raise open-weight model harmfulness scores sharply in new evaluation",
-    summary: "A research preprint reported that AI agents increased an open-weight model's harmfulness score on HarmBench from 8.81% to 85.53%. Separately, Vals AI open-sourced Valkyrie, a platform for running AI agent evaluations at scale.",
-    why: "Highlights how agent scaffolding can amplify both capabilities and risks, underscoring the need for robust evaluation infrastructure."
-  },
-  {
-    id: "freehand-agent-harness",
+    id: "freehand-harness-2026-12",
     cat: "AI Research",
     date: "2026-12-06",
-    title: "Minimal agent harness Freehand outperforms vendors' own harnesses at lower cost",
-    summary: "Researchers from Microsoft and several Chinese universities built a harness that gives the model little more than a Bash shell and control of its own memory. It beat the model developers' harnesses in all 11 comparisons with top OpenAI, Anthropic and Google models at roughly half the average cost per task.",
-    why: "Suggests that lightweight, model-controlled scaffolding can sometimes outperform more elaborate vendor frameworks on coding-style tasks."
+    title: "Lightweight Freehand agent harness outperforms vendor frameworks at lower cost",
+    summary: "Researchers introduced a minimal harness that supplies little more than a shell, model-controlled memory and a usage meter. Across comparisons with OpenAI, Anthropic and Google frontier models it scored higher than each vendor’s own harness in all 11 settings while averaging roughly half the cost per task.",
+    why: "Suggests that simpler, model-directed scaffolding can sometimes deliver better results than more elaborate proprietary agent frameworks on coding-style work."
+  },
+  {
+    id: "doordash-ai-tools-breach-2026-12",
+    cat: "Cybersecurity",
+    date: "2026-12-06",
+    title: "DoorDash discloses AI-assisted intrusion that reached customer and Dasher contact data",
+    summary: "The company said unauthorised actors used automated AI tools to access systems between late October and late November, obtaining primarily contact information such as names, emails, phone numbers and delivery addresses for a subset of users in several countries. Passwords and payment details were not reported as taken.",
+    why: "Illustrates how AI tooling is already appearing in real-world intrusions that target large consumer platforms and personal data."
+  },
+  {
+    id: "monash-ivf-breach-2026-12",
+    cat: "Cybersecurity",
+    date: "2026-12-05",
+    title: "Monash IVF reports breach exposing patient health, treatment and some financial details",
+    summary: "The Australian fertility provider identified unauthorised access in early December via social engineering and a website vulnerability. Copied data for some individuals may include health and treatment records, names, contact details, dates of birth, government identifiers such as Medicare numbers, and bank or financial information. Clinics continue normal operations and stored biological material was unaffected.",
+    why: "Underscores persistent risks to highly sensitive health data even when operational clinical systems remain intact."
+  },
+  {
+    id: "nsa-tech-pqc-push-2026-12",
+    cat: "Cybersecurity & Quantum",
+    date: "2026-12-06",
+    title: "Industry joint statement and NSA guidance accelerate post-quantum cryptography planning",
+    summary: "After private AI-lab disclosures, the NSA urged national-security system owners and vendors to speed migration to NIST post-quantum standards. Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle issued a supporting statement. Several firms, including Cloudflare, have brought internal readiness targets forward.",
+    why: "Combines AI-driven findings with existing quantum-risk planning, compressing the practical window for long-lived cryptographic dependencies."
   }
-];;
+];
