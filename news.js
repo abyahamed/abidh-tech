@@ -1,82 +1,82 @@
 window.NEWS = [
   {
-    id: "security-experts-pqc-2026-12-07",
+    id: "nvidia-neurips-2026-12-08",
+    cat: "AI Research",
+    date: "2026-12-08",
+    title: "NVIDIA wins NeurIPS Best Paper with open reasoning model and shows Nemotron-Labs-Sigma",
+    summary: "NVIDIA’s Nemotron-Cascade family received the NeurIPS Best Paper Award for domain-by-domain cascade training. The company also demonstrated Nemotron-Labs-Sigma, an 8-billion-parameter open model that generates more than 16 tokens per forward pass on math and coding tasks rather than one token at a time. An 8B version of related work has already seen tens of thousands of downloads.",
+    why: "Combines a top-conference award with practical efficiency gains in open reasoning models that researchers can inspect and adapt."
+  },
+  {
+    id: "alibaba-happywan-video-2026-12-08",
+    cat: "AI Models",
+    date: "2026-12-08",
+    title: "Alibaba launches HappyWan video model generating up to 45-second clips in one pass",
+    summary: "HappyWan can produce videos up to 45 seconds long from a single generation pass and accepts as many as 70 reference inputs. API pricing starts around 0.3 yuan per second. The model is available across Alibaba’s Qwen platforms, its website, and partner services including fal.",
+    why: "Extends practical one-shot video length and multi-reference control, reducing the need for stitching short clips."
+  },
+  {
+    id: "spirit-v18-robotics-2026-12-08",
+    cat: "AI for Robotics",
+    date: "2026-12-08",
+    title: "Spirit AI open-sources Spirit v1.8, which learns more efficiently from robot training data",
+    summary: "The embodied foundation model achieved lower prediction error with 500 hours of pretraining data than its predecessor did with 5,000 hours. In real-home tests on the company’s Moz1 robot it reached a 40.4% zero-shot success rate across 66 unseen task scenarios after fine-tuning on limited demonstrations per task category.",
+    why: "Addresses a core bottleneck in robotics: extracting more capability from each hour of real-world training data."
+  },
+  {
+    id: "anthropic-claude-code-rct-2026-12-08",
+    cat: "AI Research",
+    date: "2026-12-08",
+    title: "Anthropic study finds Claude Code access raised project starts but not paper output or quality",
+    summary: "In a randomised controlled trial, quantitative social scientists given two months of free Claude Max started 14% more empirical projects than a control group. Researchers observed no detectable difference in the number of papers submitted or posted, or in paper quality, over the six-month tracking period.",
+    why: "Provides early evidence that coding-agent access can increase activity volume without automatically improving research output metrics."
+  },
+  {
+    id: "google-formalize-papers-2026-12-08",
+    cat: "AI Research",
+    date: "2026-12-08",
+    title: "Google formally verifies roughly 24,000 mathematics and computer-science papers",
+    summary: "Using AI-assisted methods, Google produced formalizations of about 24,000 papers spanning 1500 to 2026 and deposited the results in 43 public GitHub repositories. The process flagged 1,109 papers whose key claims appear to have been disproven.",
+    why: "Demonstrates large-scale machine-assisted verification of the historical literature and surfaces concrete candidates for correction."
+  },
+  {
+    id: "cnas-critical-infra-ai-quantum-2026-12-08",
     cat: "Cybersecurity & Quantum",
-    date: "2026-12-07",
-    title: "Security experts urge organisations to accelerate post-quantum migration after NSA and tech warnings",
-    summary: "Following the NSA advisory and the joint statement from major technology companies, security practitioners emphasised that AI-driven mathematical progress has shortened the practical window for replacing classical public-key cryptography. Experts highlighted the ongoing risk of harvest-now-decrypt-later attacks and recommended treating inventory and crypto-agility as immediate priorities rather than waiting for a single migration deadline.",
-    why: "Reinforces that the combination of quantum risk and AI-assisted cryptanalysis is now treated as an active planning driver by industry and government."
+    date: "2026-12-08",
+    title: "CNAS analysis highlights risks to critical infrastructure from AI-discovered cryptographic weaknesses",
+    summary: "A Center for a New American Security briefing notes that recent AI findings affect some cryptography currently in use and urges accelerated migration to post-quantum standards. Officials have not named the specific algorithms, but the stakes include systems protecting communications, transactions and critical infrastructure. The analysis stresses that the near-term driver is AI-assisted cryptanalysis rather than an operational quantum computer.",
+    why: "Frames the current urgency around protecting long-lived infrastructure data against harvest-now-decrypt-later risk while PQC migration proceeds."
   },
   {
-    id: "black-forest-flung-8b-2026-12",
-    cat: "AI Models",
-    date: "2026-12-06",
-    title: "Black Forest Labs releases FLUNG 8B, its first flow-based language model",
-    summary: "The lab behind the FLUX image models open-sourced a 7.9-billion-parameter flow transformer that drafts 128 tokens at once as noise and refines them in parallel, generating up to 6.5 tokens per forward pass. The model is released under a non-commercial research licence and reports solid scores on GSM8K, HumanEval and MATH.",
-    why: "Explores an alternative generation paradigm to standard autoregressive decoding and adds another open research artefact from a well-known multimodal lab."
+    id: "industry-reacts-pqc-2026-12-08",
+    cat: "Cybersecurity & Quantum",
+    date: "2026-12-08",
+    title: "Industry and academic voices respond to NSA call for faster post-quantum transition",
+    summary: "Australian and international security experts described the NSA advisory and tech-company joint statement as a clear signal to inventory cryptographic dependencies and begin phased adoption of NIST post-quantum standards. Several noted that AI is accelerating cryptanalytic research in the same way it has accelerated other scientific domains, shortening planning horizons.",
+    why: "Shows the advisory is translating into concrete organisational advice across multiple countries, not only US national-security systems."
   },
   {
-    id: "ai2-molmo3-dr-tulu",
-    cat: "AI Research",
-    date: "2026-12-07",
-    title: "Ai2 releases Molmo 3 with 3D understanding and an open deep-research agent",
-    summary: "The Allen Institute for AI published Molmo 3, an open vision-language model family that adds 3D perception, visual grounding and spatial reasoning. It also released DR Tulu 2, a fully open 4-billion-parameter deep research agent trained in simulated search environments generated by its own DR-Anything framework.",
-    why: "Continues the trend of fully open, specialised agents and multimodal models that researchers can inspect and extend."
-  },
-  {
-    id: "ibm-agent-architecture-neurips",
-    cat: "AI Research",
-    date: "2026-12-06",
-    title: "IBM NeurIPS paper shows agent architecture can shift performance by up to 12 points",
-    summary: "A controlled study tested five agent architectures crossed with five backbone models across six benchmarks spanning software engineering, customer service, deep research and personal assistance. Within a fixed backbone, architecture choice moved results by as much as 12 percentage points, though the choice of backbone model still dominated overall performance. The team released the harness and traces.",
-    why: "Provides quantitative evidence that scaffolding design is a first-order factor for agent reliability, not merely a secondary detail."
-  },
-  {
-    id: "nadella-cost-outcome-frontier",
-    cat: "AI Models",
-    date: "2026-12-07",
-    title: "Satya Nadella frames the next AI race as the cost-to-outcome frontier",
-    summary: "The Microsoft CEO argued that capability gains must be matched by work on matching the right level of intelligence to each task. He cited examples where cheaper specialised or open-weight models matched frontier performance on narrow benchmarks at a fraction of the cost, and said many real-world workflows do not require the largest models.",
-    why: "Highlights the growing industry focus on efficiency and selective use of intelligence rather than blanket scaling."
-  },
-  {
-    id: "google-cellgemma-cancer",
-    cat: "AI for Science",
-    date: "2026-12-07",
-    title: "DeepMind introduces CellGemma for predicting cellular responses in cancer research",
-    summary: "Google DeepMind released CellGemma, a model designed to forecast how cells react to interventions. The work continues the lab’s pattern of domain-specific scientific models and is positioned to accelerate aspects of cancer research, though public benchmark details remain limited.",
-    why: "Adds another specialised science model to the growing set of AI tools aimed at biological discovery."
-  },
-  {
-    id: "openai-poincare-lean",
-    cat: "AI Research",
-    date: "2026-12-07",
-    title: "Reports claim an OpenAI model disproved the generalised Poincaré conjecture with Lean verification",
-    summary: "Secondary reports indicate that an OpenAI model produced a proof approach to the generalised Poincaré conjecture, with one component formally verified in Lean. The claim has not yet been independently confirmed by the broader mathematics community.",
-    why: "If validated, it would mark another instance of frontier models contributing machine-checkable results on open mathematical problems."
-  },
-  {
-    id: "tpuv7-kimi-performance",
+    id: "minimax-mflashkv-2026-12-08",
     cat: "AI Infrastructure",
-    date: "2026-12-07",
-    title: "SemiAnalysis reports TPUv7 competitive with GB200 on Kimi K3.1 Pro cost-performance",
-    summary: "A new TPUv7 submission running Kimi K3.1 Pro was reported to reach more than twice the performance per dollar of the GB200 NVL72 configuration. The result adds to the ongoing comparison of custom AI accelerators versus leading GPU systems on large-model workloads.",
-    why: "Illustrates continued competition in AI hardware efficiency as model sizes and serving costs remain central concerns."
+    date: "2026-12-08",
+    title: "MiniMax open-sources MFlashKV for storing KV caches on SSDs at near-HBM speeds",
+    summary: "The NVMe I/O engine is designed to keep key-value caches for multi-turn agent inference on solid-state drives while approaching the speed of high-bandwidth memory. It targets longer context and agent workflows that would otherwise be constrained by GPU memory.",
+    why: "Offers a practical path to scale agent memory without requiring proportionally more expensive HBM."
   },
   {
-    id: "gait-foundation-model",
-    cat: "AI for Science",
-    date: "2026-12-07",
-    title: "Nature Medicine paper describes a gait foundation model predicting nearly 1,900 health traits",
-    summary: "Researchers published a model that learns embeddings from 3D skeletal motion and outperforms classic stride and cadence features at predicting age, BMI, visceral fat and hundreds of other traits. The work suggests that everyday movement data can carry substantial health signal when processed by modern foundation models.",
-    why: "Demonstrates how foundation-model techniques are extending into continuous physiological signals beyond text and images."
+    id: "kora-security-funding-2026-12-08",
+    cat: "AI & Cybersecurity",
+    date: "2026-12-08",
+    title: "Kora Security emerges from stealth with $20 million for AI-driven security tools",
+    summary: "The startup announced a $20 million funding round focused on applying AI to security operations. The raise sits alongside other recent security-AI investments and reflects continued investor interest in tools that help organisations detect and respond to threats at scale.",
+    why: "Signals ongoing capital flow into AI applications for defensive cybersecurity amid rising agentic and cryptographic concerns."
   },
   {
-    id: "openrouter-tinsel-alpha",
-    cat: "AI Models",
-    date: "2026-12-07",
-    title: "OpenRouter launches free stealth model aimed at high-volume coding and tool use",
-    summary: "A small unnamed model called tinsel-alpha appeared on OpenRouter with a one-million-token context window. It is positioned for focused code edits, tool calling and document extraction rather than general conversation, and is currently offered free for high-volume use.",
-    why: "Adds another specialised, low-cost option for agentic coding workflows that do not require the largest frontier models."
+    id: "terence-tao-claude-paper-2026-12-08",
+    cat: "AI Research",
+    date: "2026-12-08",
+    title: "Terence Tao publishes a 63-minute video reading a Claude-authored mathematics paper",
+    summary: "The Fields Medalist uploaded a real-time reading of an Anthropic Claude-authored paper that constructs a counterexample to the invariant subspace problem on ℓ2. The video provides a public walkthrough of the machine-generated mathematical argument.",
+    why: "Illustrates how leading mathematicians are engaging directly with AI-produced formal work and making the examination process visible."
   }
 ];
