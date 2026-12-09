@@ -1,82 +1,82 @@
 window.NEWS = [
   {
-    id: "nvidia-neurips-2026-12-08",
-    cat: "AI Research",
-    date: "2026-12-08",
-    title: "NVIDIA wins NeurIPS Best Paper with open reasoning model and shows Nemotron-Labs-Sigma",
-    summary: "NVIDIA’s Nemotron-Cascade family received the NeurIPS Best Paper Award for domain-by-domain cascade training. The company also demonstrated Nemotron-Labs-Sigma, an 8-billion-parameter open model that generates more than 16 tokens per forward pass on math and coding tasks rather than one token at a time. An 8B version of related work has already seen tens of thousands of downloads.",
-    why: "Combines a top-conference award with practical efficiency gains in open reasoning models that researchers can inspect and adapt."
-  },
-  {
-    id: "alibaba-happywan-video-2026-12-08",
+    id: "google-nano-banana-3-2026-12-10",
     cat: "AI Models",
-    date: "2026-12-08",
-    title: "Alibaba launches HappyWan video model generating up to 45-second clips in one pass",
-    summary: "HappyWan can produce videos up to 45 seconds long from a single generation pass and accepts as many as 70 reference inputs. API pricing starts around 0.3 yuan per second. The model is available across Alibaba’s Qwen platforms, its website, and partner services including fal.",
-    why: "Extends practical one-shot video length and multi-reference control, reducing the need for stitching short clips."
+    date: "2026-12-10",
+    title: "Google releases Nano Banana 3 image model for enterprise use",
+    summary: "Google launched Nano Banana 3, an image-generation model positioned for enterprise workflows. The release expands the company’s consumer-facing image tools into business environments where controlled, high-quality image output is required.",
+    why: "Marks another step in making advanced image models available under enterprise terms rather than consumer-only access."
   },
   {
-    id: "spirit-v18-robotics-2026-12-08",
-    cat: "AI for Robotics",
-    date: "2026-12-08",
-    title: "Spirit AI open-sources Spirit v1.8, which learns more efficiently from robot training data",
-    summary: "The embodied foundation model achieved lower prediction error with 500 hours of pretraining data than its predecessor did with 5,000 hours. In real-home tests on the company’s Moz1 robot it reached a 40.4% zero-shot success rate across 66 unseen task scenarios after fine-tuning on limited demonstrations per task category.",
-    why: "Addresses a core bottleneck in robotics: extracting more capability from each hour of real-world training data."
+    id: "meta-muse-ember-1-1-2026-12-10",
+    cat: "AI Models",
+    date: "2026-12-10",
+    title: "Meta releases Muse Ember 1.1 with one-million-token context",
+    summary: "Meta published Muse Ember 1.1, an updated open model carrying a one-million-token context window. Independent benchmarks place it among the higher-ranking new releases of the week, with relatively low list pricing compared with frontier systems.",
+    why: "Adds another long-context open option that researchers and developers can evaluate against proprietary models."
   },
   {
-    id: "anthropic-claude-code-rct-2026-12-08",
+    id: "ai2-specter3-embeddings-2026-12-10",
     cat: "AI Research",
-    date: "2026-12-08",
-    title: "Anthropic study finds Claude Code access raised project starts but not paper output or quality",
-    summary: "In a randomised controlled trial, quantitative social scientists given two months of free Claude Max started 14% more empirical projects than a control group. Researchers observed no detectable difference in the number of papers submitted or posted, or in paper quality, over the six-month tracking period.",
-    why: "Provides early evidence that coding-agent access can increase activity volume without automatically improving research output metrics."
+    date: "2026-12-10",
+    title: "Ai2 open-sources SPECTER3 embeddings for scientific papers and patents",
+    summary: "The Allen Institute for AI released SPECTER3, a family of open embedding models trained for scientific literature and patent search. The models improve recall over earlier SPECTER versions and include small variants that remain competitive with larger systems on retrieval tasks.",
+    why: "Provides fully open, domain-specific embeddings that researchers can run locally for literature and patent discovery."
   },
   {
-    id: "google-formalize-papers-2026-12-08",
-    cat: "AI Research",
-    date: "2026-12-08",
-    title: "Google formally verifies roughly 24,000 mathematics and computer-science papers",
-    summary: "Using AI-assisted methods, Google produced formalizations of about 24,000 papers spanning 1500 to 2026 and deposited the results in 43 public GitHub repositories. The process flagged 1,109 papers whose key claims appear to have been disproven.",
-    why: "Demonstrates large-scale machine-assisted verification of the historical literature and surfaces concrete candidates for correction."
+    id: "nanbeige-4-3-3b-2026-12-10",
+    cat: "AI Models",
+    date: "2026-12-10",
+    title: "Nanbeige4.3-3B appears as a new small model with early results pending",
+    summary: "A 3-billion-parameter model from Nanbeige entered public tracking on 10 December. Independent evaluation results have not yet been published, but the release continues the pattern of compact models aimed at efficient deployment.",
+    why: "Illustrates ongoing activity at the smaller end of the model-size spectrum where inference cost and latency matter most."
   },
   {
-    id: "cnas-critical-infra-ai-quantum-2026-12-08",
+    id: "gemini-glasses-on-sale-2026-12-10",
+    cat: "Technology",
+    date: "2026-12-10",
+    title: "Google and Samsung Gemini glasses go on sale in the US and South Korea",
+    summary: "Intelligent Eyewear collections from Google, Samsung, Warby Parker and Gentle Monster became available for purchase. US pricing starts at $395, with Gentle Monster models also sold in South Korea. The devices integrate Gemini for on-device assistance.",
+    why: "Brings Gemini-powered wearable hardware to retail shelves, testing consumer demand for AI glasses beyond developer previews."
+  },
+  {
+    id: "openai-custom-gpts-retire-2026-12-10",
+    cat: "AI Models",
+    date: "2026-12-10",
+    title: "OpenAI retires custom GPTs on 11 December across ChatGPT plans",
+    summary: "Custom GPTs stop working on all ChatGPT plans from 11 December. Instructions migrate into plugins, while custom actions that call external systems must be rebuilt. Certain enterprise and FedRAMP workspaces have until late February 2027.",
+    why: "Forces existing custom-GPT users to migrate workflows and marks a shift toward plugin-based extensibility."
+  },
+  {
+    id: "claude-copilot-uk-default-2026-12-10",
+    cat: "AI Policy",
+    date: "2026-12-10",
+    title: "Claude becomes available by default in UK Microsoft 365 Copilot from 9 December",
+    summary: "Organisations that had not explicitly chosen a setting for Anthropic models will see Claude enabled for users in Microsoft 365 Copilot. Processing occurs outside Microsoft’s EU Data Boundary. The change applies to UK tenants that left the setting untouched.",
+    why: "Shows how default settings can expand model access without explicit opt-in, raising questions about organisational control and data residency."
+  },
+  {
+    id: "tidal-removes-ai-music-2026-12-10",
+    cat: "Technology",
+    date: "2026-12-10",
+    title: "Tidal begins removing fully AI-generated music from its platform",
+    summary: "From 9 December, Tidal removes tracks it identifies as wholly AI-generated and blocks distributors from delivering new ones. Songs that use AI tools as part of a human-led process remain available. The policy aims to distinguish fully synthetic releases from assisted ones.",
+    why: "Tests a practical line between AI-assisted and fully AI-created content on a major music platform."
+  },
+  {
+    id: "chatham-house-quantum-threat-2026-12-10",
     cat: "Cybersecurity & Quantum",
-    date: "2026-12-08",
-    title: "CNAS analysis highlights risks to critical infrastructure from AI-discovered cryptographic weaknesses",
-    summary: "A Center for a New American Security briefing notes that recent AI findings affect some cryptography currently in use and urges accelerated migration to post-quantum standards. Officials have not named the specific algorithms, but the stakes include systems protecting communications, transactions and critical infrastructure. The analysis stresses that the near-term driver is AI-assisted cryptanalysis rather than an operational quantum computer.",
-    why: "Frames the current urgency around protecting long-lived infrastructure data against harvest-now-decrypt-later risk while PQC migration proceeds."
+    date: "2026-12-10",
+    title: "Chatham House analysis stresses urgent preparation for quantum and AI cryptographic risk",
+    summary: "A Chatham House briefing notes that AI is accelerating progress toward the point at which quantum computers could break widely used public-key cryptography. It highlights harvest-now-decrypt-later risk and notes that several countries have set migration targets between 2030 and 2035, while some large technology firms are moving faster.",
+    why: "Reinforces that organisations holding long-lived sensitive data should treat cryptographic inventory and agility as near-term priorities."
   },
   {
-    id: "industry-reacts-pqc-2026-12-08",
+    id: "israel-incd-pqc-2026-12-10",
     cat: "Cybersecurity & Quantum",
-    date: "2026-12-08",
-    title: "Industry and academic voices respond to NSA call for faster post-quantum transition",
-    summary: "Australian and international security experts described the NSA advisory and tech-company joint statement as a clear signal to inventory cryptographic dependencies and begin phased adoption of NIST post-quantum standards. Several noted that AI is accelerating cryptanalytic research in the same way it has accelerated other scientific domains, shortening planning horizons.",
-    why: "Shows the advisory is translating into concrete organisational advice across multiple countries, not only US national-security systems."
-  },
-  {
-    id: "minimax-mflashkv-2026-12-08",
-    cat: "AI Infrastructure",
-    date: "2026-12-08",
-    title: "MiniMax open-sources MFlashKV for storing KV caches on SSDs at near-HBM speeds",
-    summary: "The NVMe I/O engine is designed to keep key-value caches for multi-turn agent inference on solid-state drives while approaching the speed of high-bandwidth memory. It targets longer context and agent workflows that would otherwise be constrained by GPU memory.",
-    why: "Offers a practical path to scale agent memory without requiring proportionally more expensive HBM."
-  },
-  {
-    id: "kora-security-funding-2026-12-08",
-    cat: "AI & Cybersecurity",
-    date: "2026-12-08",
-    title: "Kora Security emerges from stealth with $20 million for AI-driven security tools",
-    summary: "The startup announced a $20 million funding round focused on applying AI to security operations. The raise sits alongside other recent security-AI investments and reflects continued investor interest in tools that help organisations detect and respond to threats at scale.",
-    why: "Signals ongoing capital flow into AI applications for defensive cybersecurity amid rising agentic and cryptographic concerns."
-  },
-  {
-    id: "terence-tao-claude-paper-2026-12-08",
-    cat: "AI Research",
-    date: "2026-12-08",
-    title: "Terence Tao publishes a 63-minute video reading a Claude-authored mathematics paper",
-    summary: "The Fields Medalist uploaded a real-time reading of an Anthropic Claude-authored paper that constructs a counterexample to the invariant subspace problem on ℓ2. The video provides a public walkthrough of the machine-generated mathematical argument.",
-    why: "Illustrates how leading mathematicians are engaging directly with AI-produced formal work and making the examination process visible."
+    date: "2026-12-10",
+    title: "Israel’s National Cyber Directorate follows US call to accelerate post-quantum migration",
+    summary: "Israel’s National Cyber Directorate announced it would align with the recent US advisory and tech-company statement urging faster transition to post-quantum cryptography. The directorate’s chief warned that current internet cryptography faces elevated long-term risk. Several other countries have issued similar guidance in the same period.",
+    why: "Shows the NSA advisory is prompting coordinated national responses beyond the United States."
   }
 ];
