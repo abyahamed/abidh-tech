@@ -231,10 +231,33 @@ main{ min-height:60vh; }
 .empty button{ margin-top:12px; border:1px solid var(--line-strong); padding:8px 18px; font-weight:600; color:var(--ink); font-family:var(--sans); font-size:.88rem; }
 
 /* ================= NEWS ================= */
-.news-lead{ display:grid; grid-template-columns:7fr 5fr; gap:0; border-top:3px solid var(--ink); border-bottom:1px solid var(--line); margin-top:20px; width:100%; text-align:left; padding:0; }
-.news-lead-main{ padding:24px 28px 26px 0; }
+/* Top of the News page: heading, search and category tabs first, then
+   the Top Story — its text on the left, and the Hot News box in the
+   right-hand part of the Top Story, where the Why it matters panel
+   used to sit. */
+/* Hot news — a box filled with the theme colour so it repaints with
+   every accent, holding just the five top headlines, numbered, each
+   opening its story. No categories, dates or summaries. One fills the
+   right column of the Top Story, flush with its top and bottom rules;
+   the same list repeats further down, in the sidebar under Sections. */
+.hot-news{ display:flex; flex-direction:column; margin:0; background:linear-gradient(180deg, color-mix(in srgb, var(--accent2) 86%, #000), var(--accent2)); color:var(--accent-ink); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 22%, transparent); }
+.news-side .hot-news{ margin:2px 0 28px; }
+.hot-news :focus-visible{ outline-color:var(--accent-ink); }
+.hot-news-head{ display:flex; flex-direction:row; align-items:center; padding:14px 18px; border-bottom:1px solid color-mix(in srgb, var(--accent-ink) 32%, transparent); }
+.hot-news-badge{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; background:var(--accent-ink); color:var(--accent2); font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; line-height:1; padding:7px 12px; border-radius:999px; }
+.hot-news-badge svg{ width:14px; height:14px; flex:none; }
+.hot-list{ display:flex; flex-direction:column; flex:1; }
+.hot-item{ display:grid; grid-template-columns:auto minmax(0,1fr); gap:12px; align-items:start; flex:1; width:100%; text-align:left; padding:13px 18px; color:var(--accent-ink); border-bottom:1px solid color-mix(in srgb, var(--accent-ink) 24%, transparent); }
+.hot-item:last-child{ border-bottom:0; }
+.hot-item:hover{ background:color-mix(in srgb, var(--accent-ink) 9%, transparent); }
+.hot-item .num{ font-family:var(--display); font-weight:900; font-size:1.15rem; line-height:1.25; color:color-mix(in srgb, var(--accent-ink) 72%, transparent); }
+.hot-item .htitle{ display:block; font-family:var(--display); font-weight:700; font-size:.99rem; line-height:1.3; color:var(--accent-ink); }
+.hot-item:first-child .htitle{ font-weight:800; }
+.hot-item:hover .htitle{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:3px; }
+.news-lead{ display:grid; grid-template-columns:7fr 5fr; gap:0; border-top:3px solid var(--ink); border-bottom:1px solid var(--line); margin-top:20px; width:100%; text-align:left; padding:0; align-items:stretch; }
+.news-lead-main{ display:block; width:100%; text-align:left; padding:24px 28px 26px 0; }
 .news-lead h2{ font-family:var(--display); font-weight:900; font-size:clamp(1.8rem,3.4vw,2.6rem); line-height:1.1; margin:10px 0 12px; color:var(--ink); }
-.news-lead:hover h2{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
+.news-lead-main:hover h2{ text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:4px; }
 .news-lead .sum{ font-family:var(--serif); font-size:1.05rem; line-height:1.55; color:var(--soft); margin:0; }
 .why-box{ border-left:1px solid var(--line); padding:24px 0 26px 28px; align-self:stretch; display:flex; flex-direction:column; justify-content:center; }
 .why-box .why-label{ font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
@@ -330,44 +353,44 @@ main{ min-height:60vh; }
 .try-live-points li + li::before{ content:""; width:5px; height:5px; background:var(--accent); margin:0 10px; flex:none; }
 .try-live-home .try-live-btn{ min-height:2.6rem; padding:9px 18px; font-size:.9rem; box-shadow:0 0 14px color-mix(in srgb, var(--accent) 38%, transparent); animation:try-live-btn-glow 3.2s ease-in-out infinite; }
 /* Coming Soon product teaser — full content-width app-launch strip, deliberately unlike the newspaper blog:
-   sans type, rounded shell, app-icon tile, spec chips, a mini chat mock, and an animated
+   sans type, sharp-cornered shell, app-icon tile, spec chips, a mini chat mock, and an animated
    "how the security works" timeline (one illustrated image tile per step) hidden behind
    the Learn More button until clicked. No try link. */
-.cs-product{ position:relative; overflow:hidden; width:100%; max-width:none; margin:18px 0 4px; padding:18px 22px 16px; border:1.5px solid var(--accent); border-radius:20px; background:linear-gradient(120deg, var(--accent2), var(--accent)); color:var(--accent-ink); box-shadow:none; font-family:var(--sans); }
+.cs-product{ position:relative; overflow:hidden; width:100%; max-width:none; margin:18px 0 4px; padding:18px 22px 16px; border:1.5px solid var(--accent); border-radius:0; background:linear-gradient(120deg, var(--accent2), var(--accent)); color:var(--accent-ink); box-shadow:none; font-family:var(--sans); }
 .cs-product :focus-visible{ outline-color:var(--accent-ink); }
 .cs-top{ position:relative; z-index:1; display:flex; align-items:center; gap:18px; }
-.cs-icon{ position:relative; z-index:1; flex:none; width:56px; height:56px; border-radius:16px; display:grid; place-items:center; color:var(--accent2); background:var(--accent-ink); box-shadow:none; }
+.cs-icon{ position:relative; z-index:1; flex:none; width:56px; height:56px; border-radius:0; display:grid; place-items:center; color:var(--accent2); background:var(--accent-ink); box-shadow:none; }
 .cs-icon svg{ width:30px; height:30px; }
 .cs-main{ position:relative; z-index:1; flex:1 1 auto; min-width:0; }
 .cs-badge-row{ display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0; font-size:.66rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:color-mix(in srgb, var(--accent-ink) 84%, transparent); }
-.cs-badge{ background:var(--accent-ink); color:var(--accent2); padding:3px 9px; border-radius:999px; letter-spacing:.1em; }
+.cs-badge{ background:var(--accent-ink); color:var(--accent2); padding:3px 9px; border-radius:0; letter-spacing:.1em; }
 .cs-main h2{ font-family:var(--sans); font-weight:800; font-size:1.28rem; line-height:1.15; letter-spacing:-.02em; margin:6px 0 0; color:var(--accent-ink); }
 .cs-main h2 span{ color:color-mix(in srgb, var(--accent-ink) 80%, transparent); }
 .cs-sub{ font-size:.86rem; line-height:1.45; color:color-mix(in srgb, var(--accent-ink) 92%, transparent); margin:4px 0 0; max-width:34rem; }
 .cs-chips{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:10px 0 0; padding:0; }
-.cs-chips li{ font-family:var(--mono); font-size:.64rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-ink); border:1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent); border-radius:999px; padding:3px 9px; background:color-mix(in srgb, var(--accent-ink) 14%, transparent); }
+.cs-chips li{ font-family:var(--mono); font-size:.64rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-ink); border:1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent); border-radius:0; padding:3px 9px; background:color-mix(in srgb, var(--accent-ink) 14%, transparent); }
 .cs-visuals{ position:relative; z-index:1; flex:none; display:flex; gap:12px; padding:0 6px; }
 .cs-visual{ --tilt:0deg; text-align:center; animation:cs-float 5s ease-in-out infinite; }
 .cs-visual:nth-child(1){ --tilt:-1.5deg; }
 .cs-visual:nth-child(2){ animation-delay:1.4s; }
 .cs-visual:nth-child(3){ --tilt:1.5deg; animation-delay:2.8s; }
-.cs-visual-tile{ width:94px; height:70px; border-radius:16px; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent-ink) 16%, transparent); border:1.5px solid color-mix(in srgb, var(--accent-ink) 40%, transparent); box-shadow:none; }
+.cs-visual-tile{ width:94px; height:70px; border-radius:0; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent-ink) 16%, transparent); border:1.5px solid color-mix(in srgb, var(--accent-ink) 40%, transparent); box-shadow:none; }
 .cs-visual-tile svg{ width:64px; height:48px; }
 .cs-visual span:last-child{ display:block; margin-top:6px; font-family:var(--mono); font-size:.56rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:color-mix(in srgb, var(--accent-ink) 84%, transparent); }
 @keyframes cs-float{ 0%,100%{ transform:rotate(var(--tilt)) translateY(0); } 50%{ transform:rotate(var(--tilt)) translateY(-3px); } }
 .cs-side{ position:relative; z-index:1; flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:9px; }
-.cs-mock{ width:148px; border:1px solid color-mix(in srgb, var(--accent-ink) 35%, transparent); border-radius:14px; background:var(--elevated); padding:9px 10px 10px; box-shadow:none; transform:rotate(1.5deg); }
+.cs-mock{ width:148px; border:1px solid color-mix(in srgb, var(--accent-ink) 35%, transparent); border-radius:0; background:var(--elevated); padding:9px 10px 10px; box-shadow:none; transform:rotate(1.5deg); }
 .cs-mock-bar{ display:flex; align-items:center; gap:5px; margin-bottom:8px; }
 .cs-mock-bar i{ width:6px; height:6px; border-radius:50%; background:var(--line-strong); }
 .cs-mock-bar i:first-child{ background:var(--accent); }
 .cs-mock-bar span{ margin-left:3px; font-family:var(--mono); font-size:.56rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
-.cs-bubble{ font-size:.68rem; line-height:1.35; border-radius:10px; padding:5px 8px; margin-top:5px; max-width:88%; }
-.cs-bubble.them{ background:var(--panel2); color:var(--soft); border-bottom-left-radius:3px; }
-.cs-bubble.me{ background:var(--accent); color:var(--accent-ink); margin-left:auto; border-bottom-right-radius:3px; }
+.cs-bubble{ font-size:.68rem; line-height:1.35; border-radius:0; padding:5px 8px; margin-top:5px; max-width:88%; }
+.cs-bubble.them{ background:var(--panel2); color:var(--soft); border-bottom-left-radius:0; }
+.cs-bubble.me{ background:var(--accent); color:var(--accent-ink); margin-left:auto; border-bottom-right-radius:0; }
 .cs-status-line{ display:inline-flex; align-items:center; gap:7px; margin:0; font-size:.72rem; font-weight:700; color:var(--accent-ink); white-space:nowrap; }
 .cs-status-line .try-live-dot{ background:var(--accent-ink); }
 .cs-status-line span{ color:color-mix(in srgb, var(--accent-ink) 80%, transparent); font-weight:500; }
-.cs-learn-btn{ position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:7px 15px; border-radius:999px; background:var(--accent-ink); color:var(--accent2); font-size:.82rem; font-weight:700; line-height:1.2; box-shadow:none; }
+.cs-learn-btn{ position:relative; z-index:1; display:inline-flex; align-items:center; gap:7px; margin-top:12px; padding:7px 15px; border-radius:0; background:var(--accent-ink); color:var(--accent2); font-size:.82rem; font-weight:700; line-height:1.2; box-shadow:none; }
 .cs-learn-btn:hover{ background:color-mix(in srgb, var(--accent-ink) 86%, var(--accent)); }
 .cs-learn-btn svg{ width:14px; height:14px; flex:none; transition:transform .25s ease; }
 .cs-learn-btn[aria-expanded="true"] svg{ transform:rotate(180deg); }
@@ -400,9 +423,9 @@ main{ min-height:60vh; }
 }
 .cs-step{ position:relative; padding:0 10px; text-align:center; }
 /* Illustrated image tile for each step — lights up in turn with the travelling packet */
-.cs-node{ position:relative; z-index:1; width:82px; height:62px; margin:0 auto; border-radius:16px; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent-ink) 16%, transparent); border:1.5px solid color-mix(in srgb, var(--accent-ink) 40%, transparent); animation:cs-node 9.6s ease-in-out infinite; }
+.cs-node{ position:relative; z-index:1; width:82px; height:62px; margin:0 auto; border-radius:0; display:grid; place-items:center; color:var(--accent-ink); background:color-mix(in srgb, var(--accent-ink) 16%, transparent); border:1.5px solid color-mix(in srgb, var(--accent-ink) 40%, transparent); animation:cs-node 9.6s ease-in-out infinite; }
 .cs-node svg{ width:58px; height:44px; }
-.cs-node::after{ content:""; position:absolute; inset:-1.5px; border-radius:16px; border:1.5px solid var(--accent-ink); opacity:0; animation:cs-ring 9.6s ease-out infinite; }
+.cs-node::after{ content:""; position:absolute; inset:-1.5px; border-radius:0; border:1.5px solid var(--accent-ink); opacity:0; animation:cs-ring 9.6s ease-out infinite; }
 .cs-step:nth-child(2) .cs-node,.cs-step:nth-child(2) .cs-node::after{ animation-delay:2.4s; }
 .cs-step:nth-child(3) .cs-node,.cs-step:nth-child(3) .cs-node::after{ animation-delay:4.8s; }
 .cs-step:nth-child(4) .cs-node,.cs-step:nth-child(4) .cs-node::after{ animation-delay:7.2s; }
@@ -425,9 +448,9 @@ main{ min-height:60vh; }
   .cs-flow-status{ display:none; }
 }
 @media (max-width:640px){
-  .cs-product{ padding:15px 16px 14px; border-radius:16px; }
+  .cs-product{ padding:15px 16px 14px; border-radius:0; }
   .cs-top{ gap:13px; }
-  .cs-icon{ width:44px; height:44px; border-radius:13px; }
+  .cs-icon{ width:44px; height:44px; border-radius:0; }
   .cs-icon svg{ width:24px; height:24px; }
   .cs-main h2{ font-size:1.12rem; }
 }
@@ -687,7 +710,12 @@ footer{ margin-top:20px; }
   .story-row h3{ font-size:1.2rem; }
   .grid-view{ grid-template-columns:1fr; }
   .news-lead{ grid-template-columns:1fr; }
-  .news-lead-main{ padding:20px 0 8px; }
+  .news-lead-main{ padding:20px 0 6px; }
+  /* Stacked under the Top Story text, in the part the Why it matters
+     panel occupied on mobile. */
+  .hot-news{ margin:12px 0 22px; }
+  .hot-news-head{ padding:13px 15px; }
+  .hot-item{ gap:11px; padding:14px 15px; }
   .why-box{ border-left:0; padding:6px 0 22px; }
   .cap-list{ grid-template-columns:1fr; }
   .work-row{ grid-template-columns:40px minmax(0,1fr); }
@@ -1120,14 +1148,28 @@ function newsHTML(){
   if (!NEWS_ITEMS.length) return '<div class="section-head"><h2 class="section-title">News</h2></div><p class="deck" style="padding:20px 0 40px">No news yet.</p>';
   var lead = items[0];
   var rest = items.slice(1);
-  var leadHTML = lead ? '<button type="button" class="news-lead" data-news="' + esc(lead.id) + '"><span class="news-lead-main" style="display:block"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="sum">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></span><span class="why-box" style="display:flex"><span><span class="why-label" style="display:block">Why it matters</span><p>' + esc(lead.why) + '</p></span></span></button>' : '';
+  /* Hot news box: just the five top headlines, numbered, each opening
+     its story — no categories, dates or summaries. The five newest
+     stories overall, whatever the list is filtered or sorted by. One
+     box sits in the right-hand part of the Top Story, in place of the
+     Why it matters panel; the same list repeats further down the page,
+     in the sidebar under Sections. */
+  var hotItems = NEWS_ITEMS.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0, 5);
+  var hotHTML = '<section class="hot-news" aria-label="Hot news"><div class="hot-news-head">' +
+    '<span class="hot-news-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Hot news</span></div>' +
+    '<div class="hot-list">' + hotItems.map(function(n, i){
+      return '<button type="button" class="hot-item" data-news="' + esc(n.id) + '"><span class="num">' + (i + 1) + '</span><span class="htitle">' + esc(n.title) + '</span></button>';
+    }).join("") + '</div></section>';
+  /* Top Story: text on the left (opens the story), Hot News box on the
+     right where the Why it matters panel was — no Why it matters here. */
+  var leadHTML = lead ? '<div class="news-lead"><button type="button" class="news-lead-main" data-news="' + esc(lead.id) + '"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="sum">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></button>' + hotHTML + '</div>' : '';
   var mainRows = rest.map(function(n){
     return '<button type="button" class="news-row" data-news="' + esc(n.id) + '"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp4">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p><p class="why-line"><strong>Why it matters:</strong> ' + esc(n.why) + '</p></button>';
   }).join("");
   var side = '<div class="news-side"><h2 class="rail-title">Sections</h2><ul class="side-index">' + newsCats.map(function(c){
       var cnt = c === "All" ? NEWS_ITEMS.length : NEWS_ITEMS.filter(function(x){ return x.cat === c; }).length;
       return '<li><button type="button" data-newscat="' + esc(c) + '" class="' + (c===state.newsCat?"active":"") + '"><span>' + esc(c) + '</span><span class="cnt">' + cnt + '</span></button></li>';
-    }).join("") + '</ul>' +
+    }).join("") + '</ul>' + hotHTML +
     '<h2 class="rail-title">Most Recent</h2>' + NEWS_ITEMS.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,5).map(function(n){
       return '<button type="button" class="rail-news-item" data-news="' + esc(n.id) + '"><strong>' + esc(n.title) + '</strong><span class="meta" style="display:block;margin-top:3px">' + esc(n.cat) + ' · ' + dateFmt(n.date) + '</span></button>';
     }).join("") + '</div>';
