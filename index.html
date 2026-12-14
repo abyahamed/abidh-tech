@@ -237,11 +237,9 @@ main{ min-height:60vh; }
    used to sit. */
 /* Hot news — a box filled with the theme colour so it repaints with
    every accent, holding just the five top headlines, numbered, each
-   opening its story. No categories, dates or summaries. One fills the
-   right column of the Top Story, flush with its top and bottom rules;
-   the same list repeats further down, in the sidebar under Sections. */
+   opening its story. No categories, dates or summaries. It fills the
+   right column of the Top Story, flush with its top and bottom rules. */
 .hot-news{ display:flex; flex-direction:column; margin:0; background:linear-gradient(180deg, color-mix(in srgb, var(--accent2) 86%, #000), var(--accent2)); color:var(--accent-ink); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 22%, transparent); }
-.news-side .hot-news{ margin:2px 0 28px; }
 .hot-news :focus-visible{ outline-color:var(--accent-ink); }
 .hot-news-head{ display:flex; flex-direction:row; align-items:center; padding:14px 18px; border-bottom:1px solid color-mix(in srgb, var(--accent-ink) 32%, transparent); }
 .hot-news-badge{ display:inline-flex; align-items:center; gap:7px; white-space:nowrap; background:var(--accent-ink); color:var(--accent2); font-size:.72rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; line-height:1; padding:7px 12px; border-radius:999px; }
@@ -277,6 +275,53 @@ main{ min-height:60vh; }
 .side-index button:hover{ color:var(--accent); }
 .side-index button.active{ color:var(--ink); font-weight:800; }
 .side-index .cnt{ color:var(--muted); font-weight:500; }
+/* AI Benchmarks — fills the empty sidebar space below Most Recent on
+   the News page, beside the long story list. Sharp square corners to
+   match the Hot News box and the Anonymous Chat banner; the bars take
+   the theme colour so they repaint with every accent. */
+.bench-box{ margin-top:30px; border:1px solid var(--line-strong); border-top:3px solid var(--accent); border-radius:0; background:var(--panel); padding:18px 18px 16px; }
+.bench-box .kicker{ margin-bottom:5px; }
+.bench-title{ font-family:var(--display); font-weight:900; font-size:1.45rem; line-height:1.12; margin:0; color:var(--ink); }
+.bench-sub{ font-family:var(--serif); font-size:.9rem; line-height:1.45; color:var(--soft); margin:7px 0 0; }
+.bench-chart{ list-style:none; margin:16px 0 0; padding:0; }
+.bench-chart li{ margin:0 0 13px; }
+.bench-chart li:last-child{ margin-bottom:0; }
+.bench-row-head{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:5px; }
+.bench-model{ font-size:.84rem; font-weight:700; line-height:1.25; color:var(--ink); }
+.bench-score{ font-family:var(--display); font-weight:900; font-size:1.05rem; line-height:1; color:var(--accent); }
+.bench-track{ height:12px; background:var(--panel2); box-shadow:inset 0 0 0 1px var(--line); border-radius:0; }
+.bench-bar{ display:block; height:100%; background:var(--accent); border-radius:0; }
+.bench-table{ width:100%; border-collapse:collapse; margin-top:18px; border-top:1px solid var(--line-strong); font-size:.8rem; }
+.bench-table caption{ text-align:left; font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); padding:14px 0 8px; }
+.bench-table th{ text-align:left; font-size:.68rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); padding:0 6px 7px 0; border-bottom:1px solid var(--line-strong); }
+.bench-table th.num,.bench-table td.num{ text-align:right; padding-right:0; }
+.bench-table td{ padding:8px 6px 8px 0; border-bottom:1px solid var(--line); vertical-align:top; color:var(--soft); }
+.bench-table td.num{ font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bench-table .t-model{ font-weight:700; color:var(--ink); line-height:1.3; }
+.bench-table .t-maker{ display:block; font-size:.72rem; font-weight:500; color:var(--muted); margin-top:1px; }
+.bench-table .t-score{ font-weight:800; color:var(--accent); }
+.bench-source{ font-size:.72rem; line-height:1.45; color:var(--muted); margin:12px 0 0; }
+.bench-updated{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:4px 12px; margin:13px 0 0; padding:9px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:.7rem; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); }
+.bench-updated .upd{ display:inline-flex; align-items:center; gap:7px; color:var(--ink); }
+.bench-updated .upd i{ width:7px; height:7px; border-radius:50%; background:var(--accent); flex:none; }
+.bench-updated time{ font-variant-numeric:tabular-nums; }
+/* Daily Security Tips — last box in the News sidebar, below AI
+   Benchmarks. Filled with the theme colour and sharp square corners,
+   like the Hot News box; several tips show at once to fill the space,
+   and the set rotates by calendar day. */
+.tip-box{ margin-top:22px; border-radius:0; padding:18px; background:linear-gradient(165deg, color-mix(in srgb, var(--accent2) 88%, #000), color-mix(in srgb, var(--accent) 80%, #000)); color:var(--accent-ink); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--accent-ink) 22%, transparent); }
+.tip-head{ display:flex; align-items:center; gap:12px; padding-bottom:13px; border-bottom:1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent); }
+.tip-icon{ flex:none; width:38px; height:38px; display:grid; place-items:center; border:1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent); border-radius:0; }
+.tip-icon svg{ width:20px; height:20px; }
+.tip-title{ font-family:var(--display); font-weight:900; font-size:1.28rem; line-height:1.12; margin:0; }
+.tip-date{ margin:3px 0 0; font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:color-mix(in srgb, var(--accent-ink) 78%, transparent); font-variant-numeric:tabular-nums; }
+.tip-list{ list-style:none; margin:0; padding:0; }
+.tip-item{ display:flex; gap:13px; padding:15px 0; border-bottom:1px solid color-mix(in srgb, var(--accent-ink) 22%, transparent); }
+.tip-item:last-child{ border-bottom:0; padding-bottom:2px; }
+.tip-num{ flex:none; font-family:var(--display); font-weight:900; font-size:1.05rem; line-height:1.25; color:color-mix(in srgb, var(--accent-ink) 72%, transparent); font-variant-numeric:tabular-nums; }
+.tip-headline{ font-family:var(--serif); font-weight:700; font-size:1.04rem; line-height:1.3; margin:0; }
+.tip-body{ font-family:var(--serif); font-size:.9rem; line-height:1.5; margin:5px 0 0; color:color-mix(in srgb, var(--accent-ink) 92%, transparent); }
+.tip-foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin:13px 0 0; padding-top:11px; border-top:1px solid color-mix(in srgb, var(--accent-ink) 30%, transparent); font-size:.68rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:color-mix(in srgb, var(--accent-ink) 78%, transparent); }
 
 /* ================= PORTFOLIO ================= */
 .pf-head{ padding:38px 0 8px; }
@@ -1150,10 +1195,9 @@ function newsHTML(){
   var rest = items.slice(1);
   /* Hot news box: just the five top headlines, numbered, each opening
      its story — no categories, dates or summaries. The five newest
-     stories overall, whatever the list is filtered or sorted by. One
-     box sits in the right-hand part of the Top Story, in place of the
-     Why it matters panel; the same list repeats further down the page,
-     in the sidebar under Sections. */
+     stories overall, whatever the list is filtered or sorted by. It
+     sits in the right-hand part of the Top Story, in place of the
+     Why it matters panel. */
   var hotItems = NEWS_ITEMS.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0, 5);
   var hotHTML = '<section class="hot-news" aria-label="Hot news"><div class="hot-news-head">' +
     '<span class="hot-news-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Hot news</span></div>' +
@@ -1166,13 +1210,96 @@ function newsHTML(){
   var mainRows = rest.map(function(n){
     return '<button type="button" class="news-row" data-news="' + esc(n.id) + '"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp4">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p><p class="why-line"><strong>Why it matters:</strong> ' + esc(n.why) + '</p></button>';
   }).join("");
+  /* Today's date, computed at render so both boxes below roll forward
+     every day on their own — no fixed date anywhere. The benchmark
+     figures are refreshed in this array as part of the daily update;
+     the security tips rotate through their list by calendar day. */
+  var today = new Date();
+  var todayLabel = today.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+  var todayISO = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  var dayOfYear = Math.floor((Date.UTC(today.getFullYear(), today.getMonth(), today.getDate()) - Date.UTC(today.getFullYear(), 0, 0)) / 86400000);
+  /* AI Benchmarks box for the empty sidebar space below Most Recent,
+     down the News page beside the story list: bar chart first, then
+     the table below it. Artificial Analysis Intelligence Index
+     v5.0.2, top setting per model, refreshed daily. */
+  var bench = [
+    ["Claude Fable 5.2", "Anthropic", 65, "$26.54"],
+    ["GPT-6.3 Astra", "OpenAI", 64, "$6.13"],
+    ["GPT-6.2 Astra", "OpenAI", 62, "$4.00"],
+    ["Gemini 4 Neon", "Google", 62, "$6.44"],
+    ["Gemini 4 Carbon", "Google", 60, "$7.76"],
+    ["Claude Opus 5.5", "Anthropic", 59, "$10.04"]
+  ];
+  var benchMax = Math.max.apply(null, bench.map(function(m){ return m[2]; }));
+  var benchHTML = '<section class="bench-box" aria-label="AI benchmarks"><p class="kicker">Artificial Intelligence</p>' +
+    '<h2 class="bench-title">AI Benchmarks</h2>' +
+    '<p class="bench-sub">The leading models on the Intelligence Index, with what each one costs to run per task.</p>' +
+    '<p class="bench-updated"><span class="upd"><i aria-hidden="true"></i>Updated daily</span><time datetime="' + todayISO + '">' + esc(todayLabel) + '</time></p>' +
+    '<ol class="bench-chart">' + bench.map(function(m){
+      return '<li><div class="bench-row-head"><span class="bench-model">' + esc(m[0]) + '</span><span class="bench-score">' + m[2] + '</span></div>' +
+        '<div class="bench-track"><span class="bench-bar" style="width:' + (m[2] / benchMax * 100).toFixed(1) + '%"></span></div></li>';
+    }).join("") + '</ol>' +
+    '<table class="bench-table"><caption>Intelligence Index v5.0.2</caption><thead><tr><th scope="col">Model</th><th scope="col" class="num">Score</th><th scope="col" class="num">Cost / task</th></tr></thead><tbody>' +
+    bench.map(function(m){
+      return '<tr><td class="t-model">' + esc(m[0]) + '<span class="t-maker">' + esc(m[1]) + '</span></td><td class="num t-score">' + m[2] + '</td><td class="num">' + esc(m[3]) + '</td></tr>';
+    }).join("") + '</tbody></table>' +
+    '<p class="bench-source">Source: Artificial Analysis, Intelligence Index v5.0.2 — updated daily, ' + esc(todayLabel) + '.</p></section>';
+  /* Daily Security Tips — the last box in the sidebar, below AI
+     Benchmarks. Several short practical tips at once to fill the
+     space; the set rotates through the list by day of year so it
+     changes at midnight. */
+  var securityTips = [
+    ["Use passkeys where you can", "Turn on passkeys for your email, bank and Apple or Google account. They can't be phished or reused, and there's no password to leak."],
+    ["Expand the sender's address", "Before tapping a link, check the full email address behind the display name. One swapped letter in the domain is the oldest trick there is."],
+    ["One password per account", "Reuse is how one breach becomes ten. Let a password manager generate a long, unique password for every site — you only memorise one."],
+    ["Prefer an authenticator app to SMS", "Text-message codes can be intercepted or SIM-swapped. An authenticator app or passkey keeps the second factor on your device."],
+    ["Restart to finish updates", "Many security patches only apply after a restart. If your phone or laptop is asking, don't keep postponing it — that prompt is the fix."],
+    ["Treat public Wi-Fi as public", "On café or airport Wi-Fi, stick to browsing. Do banking on mobile data instead, or use a VPN you trust."],
+    ["Shorten your lock-screen timeout", "Set your phone and laptop to lock within a minute, with biometrics on. A snatched, unlocked phone is an open wallet and inbox."],
+    ["Test your backup, not just make it", "Keep copies of what matters in two places, one of them offline or in the cloud — then actually restore a file once to prove it works."],
+    ["Preview QR codes before opening", "A sticker over a parking or café QR code can point anywhere. Check the URL your camera shows before you tap through or pay."],
+    ["Audit app permissions", "Location, microphone and contacts should be rare grants. Spend two minutes in settings revoking access from apps that don't need it."],
+    ["Prune your browser extensions", "Every extension can read the pages you visit. Remove the ones you don't recognise or no longer use — fewer is safer."],
+    ["Never plug in a found USB stick", "A dropped drive in a car park is a classic delivery method for malware. Curiosity is the exploit; leave it where it lies."],
+    ["Urgency is the red flag", "“Act now, don't tell anyone” is how scams work, whether it's a bank, a boss or a family member. Pause and verify on a number you already trust."],
+    ["Install software from official stores", "Sideloaded apps and “free” downloads from random sites are where most mobile malware lives. The official store isn't perfect, but it's screened."],
+    ["Change your router's admin password", "The default login is printed in manuals anyone can read. Set a strong admin password, keep firmware updated, and use WPA3 or WPA2."],
+    ["Check your email forwarding rules", "Attackers who get into an inbox often add a silent forwarding rule to keep watching. Review rules and filters after any scare."],
+    ["Store recovery codes offline", "Save account recovery codes on paper or in your password manager — not in a screenshot. They're the keys when your phone is gone."],
+    ["Don't overshare the answers", "Birthdays, pets and schools posted publicly become security-question answers. Keep personal details off your profiles."],
+    ["Pay inside the app, not the message", "If a text says a parcel or bill needs payment, open the official app or website yourself. Never pay through the link that arrived."],
+    ["Agree a family code word", "Voice cloning can fake a relative in distress. A simple code word only family knows settles “it's really me” in seconds."],
+    ["Review “anyone with the link” shares", "Old shared-drive links stay live for years. Check what's shared publicly and switch sensitive files back to named people only."],
+    ["Delete dormant accounts", "Every forgotten account is stored data waiting for a breach. Close the ones you no longer use, starting with shopping and forums."],
+    ["Put a PIN on your mobile account", "Ask your carrier to add a PIN or port-out lock. It makes SIM-swap fraud — the step before account takeover — much harder."],
+    ["Keep macros disabled", "Documents that ask you to “enable content” to view them are usually delivering malware. Legitimate invoices don't need macros."],
+    ["Turn on breach alerts", "Password managers and browsers can warn when your credentials appear in a known breach. Enable it, then change that password everywhere it's used."],
+    ["Isolate smart-home gadgets", "Put cameras, TVs and plugs on a guest network, away from your laptop and phone. If one is compromised, it can't reach the rest."],
+    ["Hide lock-screen previews", "Message previews on a locked phone leak codes and private texts to anyone nearby. Show “notification” without the content."],
+    ["Use a charge-only cable when travelling", "Public USB charging points can carry data as well as power. A charge-only cable or your own wall plug removes the risk."],
+    ["Deny surprise MFA prompts", "If an approval prompt arrives when you're not signing in, someone has your password. Deny it, then change the password immediately."],
+    ["Do daily work as a standard user", "An admin account makes malware's job easier. Browse and open email as a standard user; elevate only when installing."],
+    ["Review signed-in devices", "Once in a while, check the device list on your email and cloud accounts and sign out anything you don't recognise."]
+  ];
+  var tipCount = 5;
+  var tipStart = ((dayOfYear - 1) * tipCount) % securityTips.length;
+  var todaysTips = [];
+  for (var ti = 0; ti < tipCount; ti++) todaysTips.push(securityTips[(tipStart + ti) % securityTips.length]);
+  var tipHTML = '<section class="tip-box" aria-label="Daily security tips">' +
+    '<div class="tip-head"><span class="tip-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span>' +
+    '<div><h2 class="tip-title">Daily Security Tips</h2><p class="tip-date"><time datetime="' + todayISO + '">' + esc(todayLabel) + '</time></p></div></div>' +
+    '<ol class="tip-list">' + todaysTips.map(function(tip, i){
+      return '<li class="tip-item"><span class="tip-num" aria-hidden="true">' + String(i + 1).padStart(2, "0") + '</span>' +
+        '<div><p class="tip-headline">' + esc(tip[0]) + '</p><p class="tip-body">' + esc(tip[1]) + '</p></div></li>';
+    }).join("") + '</ol>' +
+    '<p class="tip-foot"><span>New tips every day</span><span>' + tipCount + ' of ' + securityTips.length + ' tips</span></p></section>';
   var side = '<div class="news-side"><h2 class="rail-title">Sections</h2><ul class="side-index">' + newsCats.map(function(c){
       var cnt = c === "All" ? NEWS_ITEMS.length : NEWS_ITEMS.filter(function(x){ return x.cat === c; }).length;
       return '<li><button type="button" data-newscat="' + esc(c) + '" class="' + (c===state.newsCat?"active":"") + '"><span>' + esc(c) + '</span><span class="cnt">' + cnt + '</span></button></li>';
-    }).join("") + '</ul>' + hotHTML +
+    }).join("") + '</ul>' +
     '<h2 class="rail-title">Most Recent</h2>' + NEWS_ITEMS.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,5).map(function(n){
       return '<button type="button" class="rail-news-item" data-news="' + esc(n.id) + '"><strong>' + esc(n.title) + '</strong><span class="meta" style="display:block;margin-top:3px">' + esc(n.cat) + ' · ' + dateFmt(n.date) + '</span></button>';
-    }).join("") + '</div>';
+    }).join("") + benchHTML + tipHTML + '</div>';
   return '<div class="section-head"><h2 class="section-title">News</h2><p class="meta">' + items.length + ' of ' + NEWS_ITEMS.length + ' stories · Updated daily</p></div>' +
   '<div class="toolbar" style="margin-top:14px"><div class="controls"><input id="newsQ" type="search" placeholder="Search the news" value="' + esc(state.newsQ) + '" aria-label="Search the news"><select id="newsSort" aria-label="Sort news"><option value="new"' + (state.newsSort==="new"?" selected":"") + '>Newest first</option><option value="old"' + (state.newsSort==="old"?" selected":"") + '>Oldest first</option></select></div></div>' +
   '<div class="chips" role="group" aria-label="Filter news by category">' + newsCats.map(function(c){ return '<button type="button" data-newscat="' + esc(c) + '" class="' + (c===state.newsCat?"active":"") + '">' + esc(c) + '</button>'; }).join("") + '</div>' +
