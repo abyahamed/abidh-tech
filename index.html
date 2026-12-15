@@ -1368,7 +1368,7 @@ function newsHTML(){
       return '<li class="tip-item"><span class="tip-num" aria-hidden="true">' + String(i + 1).padStart(2, "0") + '</span>' +
         '<div><p class="tip-headline">' + esc(tip[0]) + '</p><p class="tip-body">' + esc(tip[1]) + '</p></div></li>';
     }).join("") + '</ol>' +
-    '<p class="tip-foot"><span>New tips every day</span><span>' + tipCount + ' of ' + securityTips.length + ' tips</span></p></section>';
+    '<p class="tip-foot"><span>New tips every day</span></p></section>';
   var side = '<div class="news-side"><h2 class="rail-title">Sections</h2><ul class="side-index">' + newsCats.map(function(c){
       var cnt = c === "All" ? NEWS_ITEMS.length : NEWS_ITEMS.filter(function(x){ return x.cat === c; }).length;
       return '<li><button type="button" data-newscat="' + esc(c) + '" class="' + (c===state.newsCat?"active":"") + '"><span>' + esc(c) + '</span><span class="cnt">' + cnt + '</span></button></li>';
