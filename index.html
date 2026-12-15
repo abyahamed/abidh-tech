@@ -400,7 +400,8 @@ main{ min-height:60vh; }
 /* Coming Soon product teaser — full content-width app-launch strip, deliberately unlike the newspaper blog:
    sans type, sharp-cornered shell, app-icon tile, spec chips, a mini chat mock, and an animated
    "how the security works" timeline (one illustrated image tile per step) hidden behind
-   the Learn More button until clicked. No try link. */
+   the Learn More button until clicked. A launch countdown strip sits under the top row;
+   at zero it swaps to a live call-to-action. */
 .cs-product{ position:relative; overflow:hidden; width:100%; max-width:none; margin:18px 0 4px; padding:18px 22px 16px; border:1.5px solid var(--accent); border-radius:0; background:linear-gradient(120deg, var(--accent2), var(--accent)); color:var(--accent-ink); box-shadow:none; font-family:var(--sans); }
 .cs-product :focus-visible{ outline-color:var(--accent-ink); }
 .cs-top{ position:relative; z-index:1; display:flex; align-items:center; gap:18px; }
@@ -439,6 +440,27 @@ main{ min-height:60vh; }
 .cs-learn-btn:hover{ background:color-mix(in srgb, var(--accent-ink) 86%, var(--accent)); }
 .cs-learn-btn svg{ width:14px; height:14px; flex:none; transition:transform .25s ease; }
 .cs-learn-btn[aria-expanded="true"] svg{ transform:rotate(180deg); }
+/* Launch countdown strip — sharp accent-ink tiles ticking down to
+   17 Dec 2026, 12:00am NZDT; at zero the strip becomes the live CTA. */
+.cs-countdown{ position:relative; z-index:1; display:flex; align-items:center; justify-content:space-between; gap:12px 22px; flex-wrap:wrap; margin-top:16px; padding-top:14px; border-top:1px solid color-mix(in srgb, var(--accent-ink) 35%, transparent); }
+.cs-countdown-label{ margin:0; font-size:.92rem; font-weight:800; letter-spacing:-.01em; color:var(--accent-ink); }
+.cs-countdown-label span{ display:block; margin-top:2px; font-family:var(--mono); font-size:.64rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:color-mix(in srgb, var(--accent-ink) 84%, transparent); }
+.cs-countdown-units{ display:flex; gap:8px; list-style:none; margin:0; padding:0; }
+.cs-countdown-units li{ min-width:66px; padding:7px 10px 6px; text-align:center; border-radius:0; background:var(--accent-ink); color:var(--accent2); }
+.cs-countdown-units b{ display:block; font-family:var(--mono); font-size:1.5rem; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+.cs-countdown-units span{ display:block; margin-top:1px; font-family:var(--mono); font-size:.56rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:color-mix(in srgb, var(--accent2) 80%, transparent); }
+.cs-live-btn{ display:inline-flex; align-items:center; gap:7px; padding:10px 20px; border-radius:0; background:var(--accent-ink); color:var(--accent2); font-size:.9rem; font-weight:800; line-height:1.2; text-decoration:none; }
+.cs-live-btn:hover{ background:color-mix(in srgb, var(--accent-ink) 86%, var(--accent)); }
+/* Once live, the whole banner opens the chat (Learn More still toggles the flow). */
+.cs-product.cs-is-live{ cursor:pointer; }
+.cs-badge-link{ text-decoration:none; }
+.cs-badge-link:hover{ background:color-mix(in srgb, var(--accent-ink) 86%, var(--accent)); }
+@media (max-width:640px){
+  .cs-countdown-units{ width:100%; }
+  .cs-countdown-units li{ flex:1 1 0; min-width:0; padding:7px 4px 6px; }
+  .cs-countdown-units b{ font-size:1.3rem; }
+  .cs-live-btn{ width:100%; justify-content:center; }
+}
 /* Animated security flow — one 9.6s cycle: each step lights up in turn while a packet
    travels the track from step to step and the status caption rotates to match. */
 .cs-flow{ position:relative; z-index:1; margin-top:16px; padding-top:13px; border-top:1px solid color-mix(in srgb, var(--accent-ink) 35%, transparent); animation:cs-reveal .35s ease; }
@@ -1093,6 +1115,56 @@ function filteredNews(){
   return list;
 }
 
+/* ============ ANONYMOUS CHAT LAUNCH COUNTDOWN ============
+   Launch: 17 December 2026, 12:00am Pacific/Auckland (NZDT, UTC+13).
+   The explicit +13:00 offset pins the instant for every visitor's timezone. */
+var CS_LAUNCH = new Date("2026-12-17T00:00:00+13:00").getTime();
+/* Try Now target: the is-a.dev subdomain when it actually serves the chat,
+   otherwise the GitHub Pages link. Links render with the fallback first and
+   are upgraded in place once the probe below confirms the subdomain. */
+var CS_CHAT_URL = "https://abyahamed.github.io/anonymous-chat/";
+var csUrlProbeStarted = false;
+function csResolveChatUrl(){
+  if (csUrlProbeStarted || !window.fetch) return;
+  csUrlProbeStarted = true;
+  var ctrl = ("AbortController" in window) ? new AbortController() : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
+  fetch("https://anonymouschat.is-a.dev/", ctrl ? { signal: ctrl.signal } : {})
+    .then(function(r){ if (!r.ok) throw new Error("subdomain not serving the chat"); return r.text(); })
+    .then(function(html){
+      if (timer) clearTimeout(timer);
+      if (!/Anonymous Chat/i.test(html)) return;
+      CS_CHAT_URL = "https://anonymouschat.is-a.dev/";
+      document.querySelectorAll("[data-cs-chat-link]").forEach(function(a){ a.href = CS_CHAT_URL; });
+    })
+    .catch(function(){ if (timer) clearTimeout(timer); });
+}
+function csPad(n){ return (n < 10 ? "0" : "") + n; }
+function csParts(){
+  var diff = CS_LAUNCH - Date.now();
+  if (diff <= 0) return null;
+  var s = Math.floor(diff / 1000);
+  return { days: Math.floor(s / 86400), hours: Math.floor(s % 86400 / 3600),
+           minutes: Math.floor(s % 3600 / 60), seconds: s % 60 };
+}
+function csCountdownHTML(){
+  var p = csParts();
+  if (!p){
+    return '<div class="cs-countdown" data-cs-countdown data-live="1">' +
+      '<p class="cs-countdown-label">Anonymous Chat is live<span>Launched 17 December 2026 · 12:00am NZDT</span></p>' +
+      '<a class="cs-live-btn" data-cs-chat-link href="' + CS_CHAT_URL + '" target="_blank" rel="noopener">Try Now <span aria-hidden="true">↗</span></a></div>';
+  }
+  var unit = function(key, value, label){
+    return '<li><b data-cs-unit="' + key + '">' + csPad(value) + '</b><span>' + label + '</span></li>';
+  };
+  return '<div class="cs-countdown" data-cs-countdown>' +
+    '<p class="cs-countdown-label">Launching soon<span>17 December 2026 · 12:00am NZDT</span></p>' +
+    '<ul class="cs-countdown-units" role="timer" aria-label="Time until Anonymous Chat launches">' +
+    unit("days", p.days, "Days") + unit("hours", p.hours, "Hours") +
+    unit("minutes", p.minutes, "Minutes") + unit("seconds", p.seconds, "Seconds") +
+    '</ul></div>';
+}
+
 /* ============ BLOG — FRONT PAGE ============ */
 function bylineHTML(a){ return '<p class="byline">By Abith Ahamed <span>· ' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</span></p>'; }
 function blogHTML(){
@@ -1148,9 +1220,12 @@ function blogHTML(){
   /* Decorative illustrated tiles filling the stretched teaser width, same style as the step tiles. */
   var csVisual = function(caption, paths){ return '<div class="cs-visual"><span class="cs-visual-tile"><svg viewBox="0 0 48 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + paths + '</svg></span><span>' + caption + '</span></div>'; };
   var csOpen = !!state.csOpen;
-  var anonChat = '<section class="cs-product" aria-labelledby="anonChatTitle"><div class="cs-top">' +
+  var csLive = !csParts();
+  var anonChat = '<section class="cs-product' + (csLive ? ' cs-is-live' : '') + '" aria-labelledby="anonChatTitle"><div class="cs-top">' +
     '<div class="cs-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><rect x="9.2" y="10.2" width="5.6" height="4.4" rx="1"/><path d="M10.4 10.2V8.9a1.6 1.6 0 0 1 3.2 0v1.3"/></svg></div>' +
-    '<div class="cs-main"><p class="cs-badge-row"><span class="cs-badge">Coming Soon</span>New product · ABIDH TECH</p>' +
+    '<div class="cs-main"><p class="cs-badge-row">' + (csLive
+      ? '<a class="cs-badge cs-badge-link" data-cs-chat-link href="' + CS_CHAT_URL + '" target="_blank" rel="noopener">Try Now</a>'
+      : '<span class="cs-badge">Coming Soon</span>') + 'New product · ABIDH TECH</p>' +
     '<h2 id="anonChatTitle">Anonymous Chat <span>— PQC protected</span></h2>' +
     '<p class="cs-sub">A private chat for two people: join a password-protected room in the browser, talk, leave nothing behind. No accounts, no names.</p>' +
     '<ul class="cs-chips"><li>ML-KEM-768</li><li>AES-256-GCM</li><li>Peer-to-peer</li><li>Nothing stored</li></ul>' +
@@ -1162,7 +1237,8 @@ function blogHTML(){
     '</div>' +
     '<div class="cs-side"><div class="cs-mock" aria-hidden="true"><div class="cs-mock-bar"><i></i><i></i><i></i><span>Room · locked</span></div>' +
     '<div class="cs-bubble them">Is this really private?</div><div class="cs-bubble me">Post-quantum sealed. Nothing saved.</div></div>' +
-    '<p class="cs-status-line"><span class="try-live-dot" aria-hidden="true"></span>In development <span>· Browser, no install</span></p></div></div>' +
+    '<p class="cs-status-line" data-cs-status><span class="try-live-dot" aria-hidden="true"></span>' + (csLive ? 'Live now' : 'In development') + ' <span>· Browser, no install</span></p></div></div>' +
+    csCountdownHTML() +
     '<div class="cs-flow" id="csSecurityFlow"' + (csOpen ? '' : ' hidden') + '><div class="cs-flow-head"><h3 class="cs-flow-title">How the security works</h3>' +
     '<p class="cs-flow-status" aria-hidden="true"><span>Connecting the two browsers…</span><span>Exchanging ML-KEM-768 keys…</span><span>Sealing with AES-256-GCM…</span><span>Delivered — decrypted only on their device</span></p></div>' +
     '<div class="cs-steps-wrap"><div class="cs-track" aria-hidden="true"><span class="cs-track-fill"></span></div><span class="cs-packet" aria-hidden="true"></span>' +
@@ -1491,6 +1567,32 @@ document.getElementById("tickerNext").addEventListener("click", function(){ tick
 document.getElementById("tickerMain").addEventListener("focus", function(){ clearInterval(tickerTimer); });
 renderTicker(); restartTicker();
 
+/* ============ LAUNCH COUNTDOWN TICK ============
+   Updates the banner timer in place (the front page re-renders on its own
+   schedule, and csCountdownHTML always renders the current values). At
+   zero the strip, badge and status line swap to the live state. */
+function tickCsCountdown(){
+  if (!csParts()) csResolveChatUrl();
+  var wrap = document.querySelector("[data-cs-countdown]");
+  if (!wrap || wrap.dataset.live === "1") return;
+  var p = csParts();
+  if (!p){
+    wrap.outerHTML = csCountdownHTML();
+    var banner = document.querySelector(".cs-product");
+    if (banner) banner.classList.add("cs-is-live");
+    var badge = document.querySelector(".cs-badge");
+    if (badge) badge.outerHTML = '<a class="cs-badge cs-badge-link" data-cs-chat-link href="' + CS_CHAT_URL + '" target="_blank" rel="noopener">Try Now</a>';
+    var status = document.querySelector("[data-cs-status]");
+    if (status) status.innerHTML = '<span class="try-live-dot" aria-hidden="true"></span>Live now <span>· Browser, no install</span>';
+    return;
+  }
+  ["days","hours","minutes","seconds"].forEach(function(key){
+    var el = wrap.querySelector('[data-cs-unit="' + key + '"]');
+    if (el){ var v = csPad(p[key]); if (el.textContent !== v) el.textContent = v; }
+  });
+}
+setInterval(tickCsCountdown, 250);
+
 /* ============ FEATURED ROTATION ============ */
 setInterval(function(){
   if (state.view !== "blog" || document.hidden || state.csOpen) return;
@@ -1513,6 +1615,12 @@ main.addEventListener("click", function(e){
     render();
     var csBtn = document.querySelector("[data-cs-toggle]");
     if (csBtn) csBtn.focus({ preventScroll:true });
+    return;
+  }
+  /* Once launched, clicking anywhere on the banner opens the chat —
+     except its own links and the Learn More button, handled above. */
+  if (e.target.closest(".cs-product.cs-is-live") && !e.target.closest("a, button")){
+    window.open(CS_CHAT_URL, "_blank", "noopener");
     return;
   }
   var leadBtn = e.target.closest("[data-lead]");
