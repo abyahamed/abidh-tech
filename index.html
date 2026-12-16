@@ -420,9 +420,11 @@ main{ min-height:60vh; }
 .cs-main{ position:relative; z-index:1; flex:1 1 auto; min-width:0; }
 .cs-badge-row{ display:flex; align-items:center; flex-wrap:wrap; gap:7px; margin:0; font-size:.66rem; font-weight:800; letter-spacing:.11em; text-transform:uppercase; color:color-mix(in srgb, var(--accent-ink) 84%, transparent); }
 .cs-badge{ background:var(--accent-ink); color:var(--accent2); padding:3px 9px; border-radius:0; letter-spacing:.1em; }
+.cs-main h2 .cs-beta-badge{ display:inline-block; vertical-align:.18em; margin-left:8px; padding:2px 7px; border:1px solid color-mix(in srgb, var(--accent-ink) 55%, transparent); border-radius:0; background:transparent; color:var(--accent-ink); font-family:var(--mono); font-size:.6rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
 .cs-main h2{ font-family:var(--sans); font-weight:800; font-size:1.28rem; line-height:1.15; letter-spacing:-.02em; margin:6px 0 0; color:var(--accent-ink); }
 .cs-main h2 span{ color:color-mix(in srgb, var(--accent-ink) 80%, transparent); }
 .cs-sub{ font-size:.86rem; line-height:1.45; color:color-mix(in srgb, var(--accent-ink) 92%, transparent); margin:4px 0 0; max-width:34rem; }
+.cs-beta-note{ font-size:.72rem; line-height:1.4; color:color-mix(in srgb, var(--accent-ink) 72%, transparent); margin:5px 0 0; max-width:34rem; }
 .cs-chips{ display:flex; flex-wrap:wrap; gap:6px; list-style:none; margin:10px 0 0; padding:0; }
 .cs-chips li{ font-family:var(--mono); font-size:.64rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--accent-ink); border:1px solid color-mix(in srgb, var(--accent-ink) 45%, transparent); border-radius:0; padding:3px 9px; background:color-mix(in srgb, var(--accent-ink) 14%, transparent); }
 .cs-visuals{ position:relative; z-index:1; flex:none; display:flex; gap:12px; padding:0 6px; }
@@ -1236,8 +1238,9 @@ function blogHTML(){
     '<div class="cs-main"><p class="cs-badge-row">' + (csLive
       ? '<a class="cs-badge cs-badge-link" data-cs-chat-link href="' + CS_CHAT_URL + '" target="_blank" rel="noopener">Try Now</a>'
       : '<span class="cs-badge">Coming Soon</span>') + 'New product · ABIDH TECH</p>' +
-    '<h2 id="anonChatTitle">Anonymous Chat <span>— PQC protected</span></h2>' +
+    '<h2 id="anonChatTitle">Anonymous Chat <span>— PQC protected</span> <span class="cs-beta-badge">Beta</span></h2>' +
     '<p class="cs-sub">A private chat for two people: join a password-protected room in the browser, talk, leave nothing behind. No accounts, no names.</p>' +
+    '<p class="cs-beta-note">Beta — for research and testing purposes. Messages are ephemeral and not stored.</p>' +
     '<ul class="cs-chips"><li>ML-KEM-768</li><li>AES-256-GCM</li><li>Peer-to-peer</li><li>Nothing stored</li></ul>' +
     '<button type="button" class="cs-learn-btn" data-cs-toggle aria-expanded="' + (csOpen ? 'true' : 'false') + '" aria-controls="csSecurityFlow"><span>' + (csOpen ? 'Show less' : 'Learn More') + '</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>' +
     '<div class="cs-visuals" aria-hidden="true">' +
