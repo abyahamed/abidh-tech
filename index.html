@@ -1310,14 +1310,14 @@ function newsHTML(){
   /* AI Benchmarks box for the empty sidebar space below Most Recent,
      down the News page beside the story list: bar chart first, then
      the table below it. Artificial Analysis Intelligence Index
-     v5.0.2, top setting per model, refreshed daily. */
+     v5.1, top setting per model, refreshed daily. */
   var bench = [
-    ["Claude Fable 5.2", "Anthropic", 65, "$26.54"],
-    ["GPT-6.3 Astra", "OpenAI", 64, "$6.13"],
-    ["GPT-6.2 Astra", "OpenAI", 62, "$4.00"],
-    ["Gemini 4 Neon", "Google", 62, "$6.44"],
-    ["Gemini 4 Carbon", "Google", 60, "$7.76"],
-    ["Claude Opus 5.5", "Anthropic", 59, "$10.04"]
+    ["Claude Fable 5.2", "Anthropic", 62, "$32.63"],
+    ["GPT-6.3 Astra", "OpenAI", 61, "$8.06"],
+    ["Gemini 4 Neon", "Google", 59, "$7.52"],
+    ["Claude Opus 5.5", "Anthropic", 55, "$12.22"],
+    ["Gemini 4 Carbon", "Google", 55, "$8.80"],
+    ["Gemini Helium", "Google", 55, "$3.80"]
   ];
   var benchMax = Math.max.apply(null, bench.map(function(m){ return m[2]; }));
   var benchHTML = '<section class="bench-box" aria-label="AI benchmarks"><p class="kicker">Artificial Intelligence</p>' +
@@ -1328,11 +1328,11 @@ function newsHTML(){
       return '<li><div class="bench-row-head"><span class="bench-model">' + esc(m[0]) + '</span><span class="bench-score">' + m[2] + '</span></div>' +
         '<div class="bench-track"><span class="bench-bar" style="width:' + (m[2] / benchMax * 100).toFixed(1) + '%"></span></div></li>';
     }).join("") + '</ol>' +
-    '<table class="bench-table"><caption>Intelligence Index v5.0.2</caption><thead><tr><th scope="col">Model</th><th scope="col" class="num">Score</th><th scope="col" class="num">Cost / task</th></tr></thead><tbody>' +
+    '<table class="bench-table"><caption>Intelligence Index v5.1</caption><thead><tr><th scope="col">Model</th><th scope="col" class="num">Score</th><th scope="col" class="num">Cost / task</th></tr></thead><tbody>' +
     bench.map(function(m){
       return '<tr><td class="t-model">' + esc(m[0]) + '<span class="t-maker">' + esc(m[1]) + '</span></td><td class="num t-score">' + m[2] + '</td><td class="num">' + esc(m[3]) + '</td></tr>';
     }).join("") + '</tbody></table>' +
-    '<p class="bench-source">Source: Artificial Analysis, Intelligence Index v5.0.2 — updated daily, ' + esc(todayLabel) + '.</p></section>';
+    '<p class="bench-source">Source: Artificial Analysis, Intelligence Index v5.1 — updated daily, ' + esc(todayLabel) + '.</p></section>';
   /* Daily Security Tips — the last box in the sidebar, below AI
      Benchmarks. Several short practical tips at once to fill the
      space; the set rotates through the list by day of year so it
