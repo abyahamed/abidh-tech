@@ -818,6 +818,8 @@ footer{ margin-top:20px; }
 @keyframes festive-fall{to{transform:translate3d(var(--drift,24px),108vh,0)}}
 @media (prefers-reduced-motion: reduce){#festiveSnow{display:none}}
 .festive-greeting{margin:0;padding:10px 14px;text-align:center;font-family:var(--sans);font-size:.85rem;letter-spacing:.05em;color:var(--accent);background:var(--panel);border-bottom:1px solid var(--line);border-radius:0}
+.festive-snow-toggle{padding:5px 11px;font-size:.84rem;font-weight:600;min-height:2rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.festive-snow-toggle.off{background:transparent;color:var(--accent)}
 </style>
 </head>
 
@@ -1007,6 +1009,8 @@ footer{ margin-top:20px; }
       <div class="sheet-top">
         <p class="kicker" id="newsCat" style="margin:0"></p>
         <span class="spacer"></span>
+        <!-- FESTIVE: snowfall on/off switch in the News reader — remove after 1 Jan 2027 -->
+        <button type="button" id="snowToggle" class="festive-snow-toggle" aria-pressed="true" title="Turn snowfall off">❄ Snow</button>
         <button class="close-btn" type="button" id="closeNews" aria-label="Close news story">✕</button>
       </div>
       <div class="detail-pad">
@@ -1843,5 +1847,21 @@ document.getElementById("topBtn").onclick = function(){ window.scrollTo({ top:0,
 <!-- FESTIVE: Christmas & Happy New Year 2027 snowfall — remove after 1 Jan 2027 -->
 <!-- FESTIVE: snowfall is static CSS flakes inside #festiveSnow (no JS needed) — remove after 1 Jan 2027 -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "9f52c4b3db6f45d595d9fe2a25bd0ffc"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- FESTIVE: snowfall toggle for the News reader — remove after 1 Jan 2027 -->
+<script id="festiveSnowToggleScript">
+(function(){
+  var btn=document.getElementById("snowToggle");
+  var layer=document.getElementById("festiveSnow");
+  if(!btn||!layer) return;
+  btn.addEventListener("click",function(){
+    var off=layer.style.display==="none";
+    layer.style.display=off?"":"none";
+    btn.classList.toggle("off",!off);
+    btn.setAttribute("aria-pressed",off?"true":"false");
+    btn.title=off?"Turn snowfall off":"Turn snowfall on";
+    if(window.showToast) showToast(off?"Snowfall on":"Snowfall off");
+  });
+})();
+</script>
 </body>
 </html>
