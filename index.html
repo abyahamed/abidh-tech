@@ -1853,25 +1853,38 @@ document.getElementById("topBtn").onclick = function(){ window.scrollTo({ top:0,
 <script id="festiveSnowToggleScript">
 (function(){
   var layer=document.getElementById("festiveSnow");
-  if(!layer) return;
-  var btns=document.querySelectorAll(".festive-snow-toggle");
-  if(!btns.length) return;
-  function setSnow(on){
-    layer.style.display=on?"":"none";
-    for(var i=0;i<btns.length;i++){
-      var b=btns[i];
-      b.classList.toggle("off",!on);
-      b.setAttribute("aria-pressed",on?"true":"false");
-      b.textContent=on?"\u2744 Stop":"\u2744 Start";
-      b.title=on?"Stop snowfall":"Start snowfall";
-    }
-    if(window.showToast) showToast(on?"Snowfall on":"Snowfall off");
+  var blog=document.getElementById("reader");
+  var news=document.getElementById("newsReader");
+  if(!layer||!blog||!news) return;
+  var blogOff=false, newsOff=false;
+  function isOpen(el){ return el.classList.contains("open"); }
+  function updateSnow(){
+    var hide=(isOpen(blog)&&blogOff)||(isOpen(news)&&newsOff);
+    layer.style.display=hide?"none":"";
   }
-  for(var j=0;j<btns.length;j++){
-    btns[j].addEventListener("click",function(){
-      setSnow(layer.style.display==="none");
+  function paintButtons(){
+    var b=document.getElementById("snowToggleBlog");
+    var n=document.getElementById("snowToggle");
+    if(b){ b.classList.toggle("off",blogOff); b.setAttribute("aria-pressed",blogOff?"false":"true"); b.textContent=blogOff?"❄ Start":"❄ Stop"; b.title=blogOff?"Start snowfall":"Stop snowfall"; }
+    if(n){ n.classList.toggle("off",newsOff); n.setAttribute("aria-pressed",newsOff?"false":"true"); n.textContent=newsOff?"❄ Start":"❄ Stop"; n.title=newsOff?"Start snowfall":"Stop snowfall"; }
+  }
+  function bind(btn,type){
+    if(!btn) return;
+    btn.addEventListener("click",function(){
+      var off;
+      if(type==="blog"){ blogOff=!blogOff; off=blogOff; } else { newsOff=!newsOff; off=newsOff; }
+      paintButtons();
+      updateSnow();
+      if(window.showToast) showToast(off?"Snowfall off":"Snowfall on");
     });
   }
+  bind(document.getElementById("snowToggleBlog"),"blog");
+  bind(document.getElementById("snowToggle"),"news");
+  var obs=new MutationObserver(updateSnow);
+  obs.observe(blog,{attributes:true,attributeFilter:["class"]});
+  obs.observe(news,{attributes:true,attributeFilter:["class"]});
+  paintButtons();
+  updateSnow();
 })();
 </script>
 </body>
