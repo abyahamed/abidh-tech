@@ -979,6 +979,8 @@ footer{ margin-top:20px; }
           <button type="button" id="fontFamilyBtn" title="Toggle reading font">Font</button>
           <button type="button" id="lineHeightBtn" title="Toggle line spacing">Spacing</button>
         </div>
+        <!-- FESTIVE: snowfall on/off switch in the Blog reader — remove after 1 Jan 2027 -->
+        <button type="button" id="snowToggleBlog" class="festive-snow-toggle" aria-pressed="true" title="Stop snowfall">❄ Stop</button>
         <button class="close-btn" type="button" id="closeArticle" aria-label="Close article">✕</button>
         <div class="progress-track" style="position:absolute;left:0;right:0;bottom:-1px"><div class="progress-bar" id="readerProgressBar"></div></div>
       </div>
@@ -1010,7 +1012,7 @@ footer{ margin-top:20px; }
         <p class="kicker" id="newsCat" style="margin:0"></p>
         <span class="spacer"></span>
         <!-- FESTIVE: snowfall on/off switch in the News reader — remove after 1 Jan 2027 -->
-        <button type="button" id="snowToggle" class="festive-snow-toggle" aria-pressed="true" title="Turn snowfall off">❄ Snow</button>
+        <button type="button" id="snowToggle" class="festive-snow-toggle" aria-pressed="true" title="Stop snowfall">❄ Stop</button>
         <button class="close-btn" type="button" id="closeNews" aria-label="Close news story">✕</button>
       </div>
       <div class="detail-pad">
@@ -1850,17 +1852,26 @@ document.getElementById("topBtn").onclick = function(){ window.scrollTo({ top:0,
 <!-- FESTIVE: snowfall toggle for the News reader — remove after 1 Jan 2027 -->
 <script id="festiveSnowToggleScript">
 (function(){
-  var btn=document.getElementById("snowToggle");
   var layer=document.getElementById("festiveSnow");
-  if(!btn||!layer) return;
-  btn.addEventListener("click",function(){
-    var off=layer.style.display==="none";
-    layer.style.display=off?"":"none";
-    btn.classList.toggle("off",!off);
-    btn.setAttribute("aria-pressed",off?"true":"false");
-    btn.title=off?"Turn snowfall off":"Turn snowfall on";
-    if(window.showToast) showToast(off?"Snowfall on":"Snowfall off");
-  });
+  if(!layer) return;
+  var btns=document.querySelectorAll(".festive-snow-toggle");
+  if(!btns.length) return;
+  function setSnow(on){
+    layer.style.display=on?"":"none";
+    for(var i=0;i<btns.length;i++){
+      var b=btns[i];
+      b.classList.toggle("off",!on);
+      b.setAttribute("aria-pressed",on?"true":"false");
+      b.textContent=on?"\u2744 Stop":"\u2744 Start";
+      b.title=on?"Stop snowfall":"Start snowfall";
+    }
+    if(window.showToast) showToast(on?"Snowfall on":"Snowfall off");
+  }
+  for(var j=0;j<btns.length;j++){
+    btns[j].addEventListener("click",function(){
+      setSnow(layer.style.display==="none");
+    });
+  }
 })();
 </script>
 </body>
