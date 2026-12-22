@@ -1330,12 +1330,12 @@ function newsHTML(){
      the table below it. Artificial Analysis Intelligence Index
      v5.1, top setting per model, refreshed daily. */
   var bench = [
+    ["Claude Opus 5.6", "Anthropic", 65, "$11.56"],
     ["Claude Fable 5.2", "Anthropic", 62, "$32.63"],
     ["GPT-6.3 Astra", "OpenAI", 61, "$8.06"],
+    ["Claude Sonnet 5.6", "Anthropic", 59, "$7.89"],
     ["Gemini 4 Neon", "Google", 59, "$7.52"],
-    ["Claude Opus 5.5", "Anthropic", 55, "$12.22"],
-    ["Gemini 4 Carbon", "Google", 55, "$8.80"],
-    ["Gemini Helium", "Google", 55, "$3.80"]
+    ["Gemini 4 Carbon", "Google", 55, "$8.80"]
   ];
   var benchMax = Math.max.apply(null, bench.map(function(m){ return m[2]; }));
   var benchHTML = '<section class="bench-box" aria-label="AI benchmarks"><p class="kicker">Artificial Intelligence</p>' +
