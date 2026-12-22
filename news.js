@@ -331,9 +331,9 @@ window.NEWS = [
     id: "starship-flight-16-ship-catch-2026-12-23",
     cat: "Technology",
     date: "2026-12-23",
-    title: "Starship's booster is caught — the ship comes home this morning",
-    summary: "SpaceX's Starship Flight 16 lifted off on Monday after a ground-leak scrub the day before, with the tower catching the Super Heavy booster about six and a half minutes after launch — the first catch of the new Block 3 booster. The ship deployed 24 Starlink satellites and is due to attempt its own tower catch at about 8:46 this morning, New Zealand time — a first full recovery if it lands.",
-    why: "Catching both halves of an orbital rocket in one mission would make full reusability real."
+    title: "SpaceX pulls off the double catch — Starship fully recovered",
+    summary: "SpaceX has caught both halves of its Starship rocket in a single mission. The Super Heavy booster was caught by the tower about six and a half minutes after Monday's launch, and the ship was caught the same way about 22 and a half hours later this morning, after deploying 24 Starlink satellites — the first time an orbital launch vehicle has been fully recovered back on the launch pad.",
+    why: "Both halves of an orbital rocket are now back on the pad — full reusability just went from ambition to demonstrated fact."
   },
   {
     id: "rocket-lab-loxsat-launch-today-2026-12-23",
