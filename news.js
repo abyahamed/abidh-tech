@@ -291,9 +291,9 @@ window.NEWS = [
     id: "rocket-lab-loxsat-launch-today-2026-12-22",
     cat: "Technology",
     date: "2026-12-22",
-    title: "Rocket Lab launches a NASA cryogenics mission from Māhia today",
-    summary: "Rocket Lab is due to launch its Electron rocket from Māhia Peninsula in New Zealand today at 2:45pm, carrying the LOXSAT mission for NASA and Eta Space to test liquid oxygen storage in orbit — technology for a future cryogenic propellant depot. It is the company's 104th launch and its 25th this year.",
-    why: "Storing fuel in space is the missing piece for deep-space travel — and today's test flies from New Zealand."
+    title: "Rocket Lab launches a NASA cryogenics mission from Māhia tomorrow",
+    summary: "Rocket Lab is due to launch its Electron rocket from Māhia Peninsula in New Zealand tomorrow at 2:45pm, carrying the LOXSAT mission for NASA and Eta Space to test liquid oxygen storage in orbit — technology for a future cryogenic propellant depot. The launch was pushed back a day by weather. It is the company's 104th launch and its 25th this year.",
+    why: "Storing fuel in space is the missing piece for deep-space travel — and tomorrow's test flies from New Zealand."
   },
   {
     id: "starship-flight-16-abort-2026-12-22",
