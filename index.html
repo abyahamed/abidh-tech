@@ -997,6 +997,7 @@ footer{ margin-top:20px; }
           <div class="prose" id="articleBody"></div>
           <div class="reader-nav" id="readerNav"></div>
           <div class="related" id="relatedBox"></div>
+          <p style="margin-top:18px"><a id="articlePageLink" href="#" target="_blank" rel="noopener">View as a page ↗</a></p>
           <p style="margin-top:26px"><button type="button" class="ghost" id="backToList">← Back to the blog</button></p>
         </div>
       </div>
@@ -1024,6 +1025,7 @@ footer{ margin-top:20px; }
           <p id="newsWhy"></p>
         </div>
         <div class="related" id="newsRelated"></div>
+        <p style="margin-top:18px"><a id="newsPageLink" href="#" target="_blank" rel="noopener">View as a page ↗</a></p>
         <p style="margin-top:24px"><button type="button" class="ghost" id="backToNews">← Back to news</button></p>
       </div>
     </div>
@@ -1738,6 +1740,8 @@ function openArticle(slug){
   document.getElementById("articleTitle").textContent = a.title;
   document.getElementById("articleDesc").textContent = a.desc;
   document.getElementById("articleBody").innerHTML = a.fullContent;
+  var apl = document.getElementById("articlePageLink");
+  if (apl) apl.href = "/blog/" + slug + "/";
   var list = filteredBlog();
   var idx = -1;
   for (var j=0;j<list.length;j++) if (list[j].slug === slug) idx = j;
@@ -1775,6 +1779,8 @@ function openNews(id){
   document.getElementById("newsTitle").textContent = n.title;
   document.getElementById("newsSummary").textContent = n.summary;
   document.getElementById("newsWhy").textContent = n.why;
+  var pl = document.getElementById("newsPageLink");
+  if (pl) pl.href = "/news/" + n.date + "/" + n.id.replace(/-\d{4}-\d{2}-\d{2}$/, "") + "/";
   var rel = NEWS_ITEMS.filter(function(x){ return x.cat === n.cat && x.id !== id; }).slice(0,3);
   document.getElementById("newsRelated").innerHTML = rel.length ?
     '<h3>More in ' + esc(n.cat) + '</h3>' + rel.map(function(r){

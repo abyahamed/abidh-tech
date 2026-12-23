@@ -1,0 +1,62 @@
+/* ABIDH TECH article pages — same tokens as the main site (lights-out / blue). */
+:root{
+  --display:"Playfair Display",Georgia,"Times New Roman",serif;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Libre Franklin","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --paper:#000000; --elevated:#0a0a0b; --panel:#101011;
+  --ink:#f4f4f0; --soft:#d9d9d3; --muted:#9c9c95;
+  --line:rgba(255,255,255,.16); --line-strong:rgba(255,255,255,.38);
+  --accent:#2997ff; --accent2:#0071e3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.art-head{position:sticky;top:0;z-index:10;background:var(--paper);border-bottom:1px solid var(--line)}
+.art-head .wrap{display:flex;align-items:center;justify-content:space-between;min-height:58px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:800;letter-spacing:.06em;font-size:1.02rem}
+.brand:hover{text-decoration:none}
+.brand img{width:26px;height:26px;display:block}
+.brand small{font-weight:600;color:var(--muted);letter-spacing:.14em;font-size:.68rem}
+.home-link{font-size:.9rem;font-weight:600}
+article{max-width:720px;margin:0 auto;padding:44px 22px 20px}
+.kicker{margin:0 0 10px;font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(1.9rem,4.4vw,2.9rem);line-height:1.12;margin:0 0 12px}
+.meta{font-size:.9rem;color:var(--muted);margin:0 0 8px}
+.byline{font-size:.9rem;color:var(--soft);margin:0 0 26px;padding-bottom:22px;border-bottom:3px solid var(--ink)}
+.body{font-family:var(--serif);font-size:1.12rem;line-height:1.75;color:var(--soft);margin:0}
+.why-box{border-top:1px solid var(--line-strong);padding:16px 0 0;margin-top:26px}
+.why-label{font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.why-box p:last-child{font-family:var(--serif);font-size:1.02rem;line-height:1.6;color:var(--soft);margin:0}
+.related{margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+.related h2{font-family:var(--display);font-size:1.25rem;margin:0 0 6px}
+.related-row{display:block;padding:13px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.related-row:hover{text-decoration:none}
+.related-row:hover strong{color:var(--accent)}
+.related-row strong{font-family:var(--display);font-weight:700;font-size:1.08rem;line-height:1.3;display:block}
+.related-row span{font-size:.85rem;color:var(--muted);display:block;margin-top:4px}
+.back{margin-top:30px}
+.back a{font-weight:600}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 34px;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media (max-width:640px){ article{padding-top:32px} .brand small{display:none} }
+/* Blog article bodies (fullContent HTML) */
+.body h2{font-family:var(--display);font-weight:700;font-size:1.6rem;line-height:1.3;margin:32px 0 10px;color:var(--ink)}
+.body h3{font-family:var(--display);font-weight:700;font-size:1.35rem;line-height:1.3;margin:28px 0 10px;color:var(--ink)}
+.body p{margin:0 0 16px}
+.body ul,.body ol{margin:0 0 18px;padding-left:22px}
+.body li{margin-bottom:8px}
+.body blockquote{margin:22px 0;padding:4px 0 4px 18px;border-left:3px solid var(--accent2);font-style:italic;color:var(--soft)}
+.body blockquote p{margin:0}
+.body strong{color:var(--ink)}
+.hero{margin:0 0 26px}
+.hero img{width:100%;display:block}
+.prevnext{display:flex;justify-content:space-between;gap:18px;margin-top:34px;border-top:1px solid var(--line);padding-top:20px}
+.prevnext a{display:block;max-width:48%}
+.prevnext .meta{font-size:.82rem;color:var(--muted);display:block;margin-bottom:4px}
+.prevnext strong{font-family:var(--display);font-weight:700;font-size:1.02rem;line-height:1.3;color:var(--ink)}
+.prevnext a:hover{text-decoration:none}
+.prevnext a:hover strong{color:var(--accent)}
+.prevnext .next{text-align:right;margin-left:auto}
