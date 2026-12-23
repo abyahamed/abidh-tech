@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<title>Proxmox Virtual Environment (Proxmox VE) — ABIDH TECH</title>
+<meta name="description" content="An introduction to Proxmox VE, KVM hypervisors, LXC containers, and modern virtualization." />
+<link rel="canonical" href="https://abith.dev/blog/proxmox-virtual-environment-proxmox-ve/" />
+<meta property="og:title" content="Proxmox Virtual Environment (Proxmox VE) — ABIDH TECH" />
+<meta property="og:description" content="An introduction to Proxmox VE, KVM hypervisors, LXC containers, and modern virtualization." />
+<meta property="og:url" content="https://abith.dev/blog/proxmox-virtual-environment-proxmox-ve/" />
+<meta property="og:type" content="article" />
+<meta property="og:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=900&amp;q=80" />
+<meta property="og:image:alt" content="Proxmox Virtual Environment (Proxmox VE)" />
+<meta property="article:published_time" content="2023-07-31" />
+<meta property="article:author" content="Abith Ahamed" />
+<meta property="article:section" content="Networking &amp; Systems" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Proxmox Virtual Environment (Proxmox VE) — ABIDH TECH" />
+<meta name="twitter:description" content="An introduction to Proxmox VE, KVM hypervisors, LXC containers, and modern virtualization." />
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=900&amp;q=80" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/news/article.css" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Proxmox Virtual Environment (Proxmox VE)", "description": "An introduction to Proxmox VE, KVM hypervisors, LXC containers, and modern virtualization.", "datePublished": "2023-07-31", "author": {"@type": "Person", "name": "Abith Ahamed", "url": "https://abith.dev"}, "publisher": {"@type": "Organization", "name": "ABIDH TECH", "url": "https://abith.dev", "logo": {"@type": "ImageObject", "url": "https://abith.dev/favicon.svg"}}, "mainEntityOfPage": "https://abith.dev/blog/proxmox-virtual-environment-proxmox-ve/"}</script>
+</head>
+<body>
+<header class="art-head"><div class="wrap">
+<a class="brand" href="https://abith.dev/"><img src="/favicon.svg" alt="ABIDH TECH logo" /><span>ABIDH TECH</span> <small>BLOG</small></a>
+<a class="home-link" href="https://abith.dev/">← abith.dev</a>
+</div></header>
+<main><article>
+<p class="kicker">Networking &amp; Systems</p>
+<h1>Proxmox Virtual Environment (Proxmox VE)</h1>
+<p class="meta">31 Jul 2023 · 5 min read</p>
+<p class="byline">By Abith Ahamed</p>
+<figure class="hero"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=900&amp;q=80" alt="Proxmox Virtual Environment (Proxmox VE)" /></figure>
+<p class="body" style="font-family:var(--serif);font-size:1.12rem;line-height:1.75">An introduction to Proxmox VE, KVM hypervisors, LXC containers, and modern virtualization.</p>
+<div class="body"><h3><strong>A Comprehensive Guide to Efficient Virtualisation</strong></h3>
+      <p>Proxmox Virtual Environment (Proxmox VE) is an open-source virtualization platform that allows you to create and manage virtual machines (VMs) and containers on a single host. It is a powerful and flexible solution that combines two key virtualization technologies: Kernel-based Virtual Machine (KVM) for full virtualization and Linux Containers (LXC) for lightweight containerization.</p>
+      <h3><strong>Key features of Proxmox VE include</strong></h3>
+      <p><strong>Virtualization:</strong> Proxmox VE provides full virtualization capabilities through KVM, which allows you to run multiple virtual machines, each with its own operating system, on a single physical server. This is suitable for running various guest operating systems, including Windows and Linux.</p>
+      <p><strong>Containerization:</strong> Proxmox VE also supports Linux Containers (LXC), enabling you to create lightweight and fast containers that share the host’s kernel. Containers are ideal for deploying applications and services with low overhead and fast deployment times.</p>
+      <p><strong>Web-based Management:</strong> Proxmox VE offers a user-friendly web-based management interface, making it accessible from any web browser. This interface allows administrators to easily create, configure, and manage virtual machines and containers.</p>
+      <p><strong>High Availability (HA): </strong>Proxmox VE supports high availability clustering, allowing you to create a cluster of multiple Proxmox VE nodes. If one node fails, the virtual machines and containers can automatically migrate to other nodes, ensuring continuous service availability.</p>
+      <p><strong>Backup and Restore: </strong>Proxmox VE includes built-in backup and restore functionalities, making it easy to safeguard your virtual machines and containers. You can schedule automated backups and quickly restore them if needed.</p>
+      <p><strong>Centralized Storage:</strong> The platform supports various storage options, including local storage, network-attached storage (NAS), and storage area network (SAN). This flexibility enables you to choose the most suitable storage solution for your needs.</p>
+      <p><strong>Open Source and Community-Driven: </strong>Proxmox VE is an open-source project, which means the software is freely available for use and can be modified according to open-source licenses. The project is actively developed and supported by a dedicated community of users and developers.</p>
+      <p>Proxmox VE is widely used in data centres, small to medium-sized businesses, educational institutions, and cloud service providers. Its robust features and intuitive interface make it an excellent choice for those looking to set up and manage virtualised environments efficiently.</p>
+      <h3><strong>Proxmox versions</strong></h3>
+      <p>As of July 2023, the following Proxmox VE versions are available:</p>
+      <p>Proxmox VE 7.4</p>
+      <p>Proxmox VE 7.3</p>
+      <p>Proxmox VE 7.2</p>
+      <p>Proxmox VE 7.1</p>
+      <p>Proxmox VE 7.0</p>
+      <p>Proxmox VE 8.0 is currently in beta testing.</p>
+      <p>The latest version of Proxmox VE is always the best option, as it includes the latest features and security updates. However, if you are running a stable system and are not sure if you need the latest features, you can stay on an older version.</p>
+      <p>Keep in mind that software updates and feature enhancements may occur over time, so I recommend checking the official Proxmox website or documentation for the latest information and releases.</p>
+      <h3><strong>Here are the general steps to install Proxmox VE</strong></h3>
+      <ul><li>Download Proxmox VE ISO:</li></ul>
+      <p>Go to the Proxmox website (https://www.proxmox.com/proxmox-ve) and navigate to the “Downloads” section.</p>
+      <ul><li>Download the latest stable ISO image that matches your server’s architecture (usually 64-bit x86/amd64).</li><li>Prepare Bootable Media:</li><li>Burn the downloaded ISO to a DVD or create a bootable USB drive using software like Rufus (for Windows) or Etcher (for Windows, macOS, and Linux).</li><li>Boot from Installation Media</li><li>Insert the Proxmox VE bootable media into the server where you want to install Proxmox.</li><li>Boot the server from the installation media.</li><li>Start Installation:</li><li>When the server boots from the installation media, you will see the Proxmox VE boot menu.</li><li>Choose “Install Proxmox VE”, and press Enter to start the installation process.</li><li>Select Language and Keyboard Layout:</li><li>Choose your preferred language and keyboard layout.</li></ul>
+      <p><strong>Disk Partitioning</strong></p>
+      <p>Proxmox VE will present the available storage devices on your server. Select the disk where you want to install Proxmox VE.</p>
+      <p>You can choose to use the entire disk or manually partition it. If you’re unsure, you can select the default option to use the entire disk.</p>
+      <p><strong>Set Root Password</strong></p>
+      <p>Create a root password for the Proxmox VE server.</p>
+      <p><strong>Network Configuration</strong></p>
+      <p>Configure the network settings, such as the IP address, gateway, and DNS.</p>
+      <p><strong>Time Zone and NTP</strong></p>
+      <p>Select your time zone and configure NTP (Network Time Protocol) settings.</p>
+      <p><strong>Confirm Installation</strong></p>
+      <p>Review the installation summary and confirm the settings.</p>
+      <p><strong>Begin Installation</strong></p>
+      <p>Once you’ve confirmed, the Proxmox VE installation will begin.</p>
+      <p><strong>Reboot</strong></p>
+      <p>After the installation is complete, remove the installation media and reboot the server.</p>
+      <p>Access Proxmox VE Web Interface:</p>
+      <p>After the server has rebooted, you can access the Proxmox VE web interface by entering the server’s IP address into a web browser. The web interface runs on port 8006, so the URL would typically be <a href="https://your_server_ip:8006" target="_blank" rel="noopener">https://your_server_ip:8006</a>.</p>
+      <p><strong>Log In and License</strong></p>
+      <p>Log in to the web interface using the root username and the password you set during installation.</p>
+      <p>You will be prompted to enter your subscription key if you have a Proxmox VE subscription. If not, you can use the community (non-subscription) version with some limitations.</p>
+      <p><strong>Set Up Networking and Storage</strong></p>
+      <p>Follow the on-screen instructions to configure networking and storage for your Proxmox VE environment.</p>
+      <p>Once you complete these steps, your Proxmox VE installation will be ready for use, and you can start creating virtual machines and containers using the web interface.</p>
+      <p>Please note that the installation process may vary slightly depending on the hardware and network configuration of your server. Always consult the official Proxmox VE documentation for the most up-to-date installation instructions and troubleshooting tips.</p>
+      <h3><strong>Here’s a step-by-step guide on how to create and manage VMs in Proxmox VE</strong></h3>
+      <p><strong>Access Proxmox VE Web Interface</strong></p>
+      <p>Open a web browser and enter the IP address or hostname of your Proxmox VE server, followed by port 8006 (e.g., <a href="https://your_server_ip:8006%29." target="_blank" rel="noopener">https://your_server_ip:8006).</a></p>
+      <p>Log in with your username (usually “root”) and the password you set during installation.</p>
+      <p>Navigate to Virtual Machines:</p>
+      <p>In the Proxmox VE web interface, click on “Virtual Machines” in the left sidebar under the “Datacenter” section.</p>
+      <p><strong>Create a New Virtual Machine</strong></p>
+      <p>Click the “Create VM” button in the top toolbar.</p>
+      <p><strong>Virtual Machine Wizard</strong></p>
+      <p>The VM creation process is guided by a wizard. In the first step, you will need to select a Node (physical server) where the VM will be created.</p>
+      <p><strong>VM Options</strong></p>
+      <p>Enter a meaningful name for the VM in the “Name” field.</p>
+      <p>Choose the desired operating system from the “OS” drop-down menu. This helps set some defaults for the VM. Specify the amount of RAM you want to allocate to the VM.</p>
+      <p>Select the desired storage location for the VM’s disk image.</p>
+      <p><strong>Disk Options</strong></p>
+      <p>Choose whether to create a new disk image or use an existing disk image. Set the disk size and format (usually “qcow2” for most use cases).</p>
+      <p><strong>CPU Options</strong></p>
+      <p>Select the number of CPU cores and the CPU type for the VM.</p>
+      <p><strong>Network Options</strong></p>
+      <p>Choose the network interface for the VM and select the appropriate network from the drop-down menu.</p>
+      <p><strong>Confirm and Create</strong></p>
+      <p>Review the VM settings and click “Finish” to create the VM.</p>
+      <p><strong>VM Management</strong></p>
+      <p>Once the VM is created, it will be listed in the “Virtual Machines” section of the web interface. Right-click on the VM to access various management options, such as starting, stopping, and deleting the VM.</p>
+      <p><strong>Access VM Console</strong></p>
+      <p>To access the VM’s console, select the VM and click the “Console” tab in the right pane.</p>
+      <p>If you have installed a graphical desktop environment on the VM, you can access it by clicking the “HTML5 SPICE Console” button.</p>
+      <p><strong>Virtual Machine Snapshots</strong></p>
+      <p>Proxmox VE allows you to take snapshots of VMs to create backup points or test configurations.</p>
+      <p>To take a snapshot, right-click on the VM and select “Create Snapshot.”</p>
+      <p><strong>Virtual Machine Templates</strong></p>
+      <p>Proxmox VE allows you to create templates from existing VMs for faster deployment of similar VMs in the future.</p>
+      <p>To create a template, right-click on the VM and select “Convert to Template.”</p>
+      <p><strong>Virtual Machine Backups</strong></p>
+      <p>Proxmox VE provides built-in backup and restore functionalities for VMs. To back up a VM, right-click on the VM and select “Backup.”</p>
+      <p><strong>High Availability and Clustering</strong></p>
+      <p>If you have multiple Proxmox VE nodes, you can set up high availability clustering to ensure VMs automatically migrate to other nodes in case of a node failure.</p>
+      <p>Please note that this is a basic guide to creating and managing VMs in Proxmox VE. The platform offers many advanced features, such as CPU and memory hot-plugging, GPU passthrough, and more. It is essential to consult the official Proxmox VE documentation for a comprehensive understanding of all the available features and best practices for VM management.</p>
+      <h3><strong>Here’s a step-by-step guide on how to create and manage containers in Proxmox VE</strong></h3>
+      <p><strong>Access Proxmox VE Web Interface</strong></p>
+      <p>Open a web browser and enter the IP address or hostname of your Proxmox VE server, followed by port 8006 (e.g., <a href="https://your_server_ip:8006%29." target="_blank" rel="noopener">https://your_server_ip:8006).</a></p>
+      <p>Log in with your username (usually “root”) and the password you set during installation.</p>
+      <p>Navigate to Containers:</p>
+      <p>In the Proxmox VE web interface, click on “Containers” in the left sidebar under the “Datacenter” section.</p>
+      <p><strong>Create a New Container</strong></p>
+      <p>Click the “Create CT” button in the top toolbar.</p>
+      <p><strong>Container Wizard</strong></p>
+      <p>The container creation process is guided by a wizard. In the first step, you will need to select a Node (physical server) where the container will be created.</p>
+      <p><strong>CT Options</strong></p>
+      <p>Enter a meaningful name for the container in the “Name” field.</p>
+      <p>Choose the desired operating system template from the “Template” drop-down menu. Proxmox VE provides a list of popular Linux distributions and templates.</p>
+      <p>Specify the amount of RAM you want to allocate to the container.</p>
+      <p><strong>Disk Options</strong></p>
+      <p>Choose the storage location for the container’s root disk. You can use local storage or a shared storage option.</p>
+      <p><strong>Network Options</strong></p>
+      <p>Choose the network interface for the container and select the appropriate network from the drop-down menu.</p>
+      <p><strong>Advanced Options (Optional)</strong></p>
+      <p>If you have specific requirements, you can customize additional settings in the “Resources,” “Features,” and “Options” tabs.</p>
+      <p><strong>Confirm and Create</strong></p>
+      <p>Review the container settings and click “Finish” to create the container.</p>
+      <p><strong>Container Management</strong></p>
+      <p>Once the container is created, it will be listed in the “Containers” section of the web interface. Right-click on the container to access various management options, such as starting, stopping, and deleting the container.</p>
+      <p><strong>Access Container Console</strong></p>
+      <p>To access the container’s console (text-based interface), select the container and click the “Console” tab in the right pane.</p>
+      <p><strong>Container Snapshots</strong></p>
+      <p>Proxmox VE allows you to take snapshots of containers to create backup points or test configurations.</p>
+      <p>To take a snapshot, right-click on the container and select “Create Snapshot.”</p>
+      <p><strong>Container Templates</strong></p>
+      <p>Similar to virtual machines, you can create templates from existing containers for faster deployment of similar containers in the future.</p>
+      <p>To create a template, right-click on the container and select “Convert to Template.”</p>
+      <p><strong>Container Backups</strong></p>
+      <p>Proxmox VE provides built-in backup and restore functionalities for containers.</p>
+      <p>To back up a container, right-click on the container and select “Backup.”</p>
+      <p>Please note that containers are lightweight and share the host’s kernel, making them more efficient in terms of resource utilisation compared to virtual machines. However, they are suitable for specific use cases, such as deploying applications or services in isolated environments.</p>
+      <p>It is essential to consult the official Proxmox VE documentation for a comprehensive understanding of all available features and best practices for container management.</p>
+      <p><strong>high availability (HA) clustering</strong></p>
+      <p>Using high availability (HA) clustering in Proxmox Virtual Environment (Proxmox VE) ensures that your virtual machines (VMs) and containers are automatically migrated to other nodes in the cluster in case of a node failure. This enhances the overall availability and reliability of your virtualised environment. Setting up HA clustering in Proxmox VE involves the following steps.</p>
+      <p><strong>Prepare Proxmox VE Nodes</strong></p>
+      <p>Ensure that you have two or more Proxmox VE nodes in your cluster with compatible hardware and network connectivity.</p>
+      <p><strong>Install Proxmox VE on Each Node</strong></p>
+      <p>Install Proxmox VE on each node following the installation steps provided in the Proxmox VE documentation.</p>
+      <p><strong>Enable Corosync and Pacemaker</strong></p>
+      <p>In the Proxmox VE web interface, navigate to “Datacenter” and then “HA.” Click on “Enable” to enable the High Availability (HA) stack, which includes Corosync and Pacemaker.</p>
+      <p><strong>Configure Network for HA Communication</strong></p>
+      <p>Click on the “Options” tab in the “HA” section. In the “Network” field, select the network interface that will be used for HA communication between the nodes.</p>
+      <p><strong>Create HA Resources</strong></p>
+      <p>Click on the “Resources” tab in the “HA” section. You can add various types of HA resources, such as virtual machines, containers, storages, and services.</p>
+      <p>To add a new HA resource, click on the “Add” button and follow the instructions to specify the type and configuration details.</p>
+      <p><strong>Set Resource Constraints (Optional)</strong></p>
+      <p>You can set resource constraints for the HA resources to define rules for how they should be managed during a cluster failure or recovery. For example, you can specify which node should have a higher priority for running specific resources.</p>
+      <p><strong>Set Quorum Options</strong></p>
+      <p>Quorum is a critical aspect of clustering that ensures the cluster remains operational even in split-brain scenarios. By default, Proxmox VE uses the “quorum votes” model, which automatically determines the cluster state based on the number of online nodes.</p>
+      <p><strong>Start the HA Stack</strong></p>
+      <p>Click on the “Start” button in the “HA” section to start the HA stack and activate the configuration changes.</p>
+      <p><strong>Test Failover and Recovery</strong></p>
+      <p>To test the HA setup, simulate a node failure or shutdown. The HA stack should automatically detect the failure and migrate the affected resources to the remaining nodes in the cluster. Monitor the migration and verify that the VMs and containers are running on the surviving nodes.</p>
+      <p><strong>Monitor and Maintain</strong></p>
+      <p>Regularly monitor the health and status of your cluster using the Proxmox VE web interface and system logs. Ensure that all nodes have sufficient resources to handle the workload in case of a failover event.</p>
+      <p>Please note that configuring an HA cluster can be a complex task, and it is essential to have a good understanding of Proxmox VE, networking, and cluster management concepts before setting up HA. Refer to the official Proxmox VE documentation for detailed instructions and best practices on setting up and managing high-availability clustering.</p>
+      <h3><strong>Disaster recovery</strong></h3>
+      <p>Disaster recovery in Proxmox Virtual Environment (Proxmox VE) involves implementing strategies to protect your virtual machines (VMs) and data from potential disasters or major failures. These strategies aim to ensure business continuity and the ability to recover quickly in the event of catastrophic events. Here’s a step-by-step guide on how to use disaster recovery features in Proxmox VE</p>
+      <p><strong>Back-Up Virtual Machines and Containers</strong></p>
+      <p>Regularly back up your VMs and containers to create restore points. Proxmox VE provides built-in backup functionality that allows you to schedule automated backups and store them in different storage locations, including local disks, network-attached storage (NAS), or a storage area network (SAN).</p>
+      <p><strong>Backup Storage Configuration</strong></p>
+      <p>Configure the backup storage settings in Proxmox VE to specify where the backup files should be stored. You can use local storage, NFS, CIFS, or other supported storage options.</p>
+      <p><strong>Backup Scheduling</strong></p>
+      <p>Create backup schedules based on your requirements. You can schedule backups to occur daily, weekly, or at custom intervals. Consider the frequency of changes in your VMs and containers when setting up backup schedules.</p>
+      <p><strong>Disaster Recovery Site (Optional)</strong></p>
+      <p>If you have multiple data centers or locations, consider setting up a disaster recovery site where you can replicate your backups to ensure additional data redundancy.</p>
+      <p><strong>Verify Backup Integrity</strong></p>
+      <p>Regularly test your backups by restoring them to a test environment. This helps ensure that the backup files are valid and can be used for recovery if needed.</p>
+      <p><strong>Disaster Recovery Plan</strong></p>
+      <p>Develop a comprehensive disaster recovery plan that includes step-by-step procedures for recovering VMs and containers in case of a disaster.</p>
+      <p>Assign specific roles and responsibilities to team members for executing the disaster recovery plan.</p>
+      <p><strong>Backup Offsite Replication (Optional)</strong></p>
+      <p>Consider replicating your backups to an offsite location to protect against site-wide disasters, such as fires or floods, affecting your primary data center.</p>
+      <p><strong>High Availability (HA) Clustering</strong></p>
+      <p>Implement high availability (HA) clustering to automatically migrate VMs and containers to other nodes in the cluster in case of a node failure.</p>
+      <p>HA clustering helps ensure uninterrupted service availability in the event of a hardware failure.</p>
+      <p><strong>Test Disaster Recovery Procedures</strong></p>
+      <p>Regularly conduct disaster recovery drills to test your recovery procedures and identify any potential issues or gaps in your disaster recovery plan.</p>
+      <p>These tests should be done in a controlled environment to avoid impacting production systems.</p>
+      <p><strong>Monitor and Review</strong></p>
+      <p>Continuously monitor the health and status of your VMs, containers, and backups using the Proxmox VE web interface and system logs.</p>
+      <p>Regularly review and update your disaster recovery plan to accommodate changes in your infrastructure and business needs.</p>
+      <p>By following these steps and implementing disaster recovery best practices in Proxmox VE, you can enhance the resilience of your virtualized environment and be better prepared to recover from unexpected disasters or failures. Remember to consult the official Proxmox VE documentation and seek professional guidance if needed to ensure a robust disaster recovery strategy.</p>
+      <h3><strong>Conclusion.</strong></h3>
+      <p>In conclusion, Proxmox Virtual Environment (Proxmox VE) is a powerful and flexible open-source virtualization platform that allows users to create and manage virtual machines (VMs) and containers on a single host. Its combination of Kernel-based Virtual Machine (KVM) for full virtualization and Linux Containers (LXC) for lightweight containerization provides a versatile solution suitable for various use cases.</p>
+      <p>Proxmox VE offers a user-friendly web-based management interface, making it accessible from any web browser. It supports high availability (HA) clustering, ensuring continuous service availability by automatically migrating VMs and containers to other nodes in the cluster during node failures.</p>
+      <p>With built-in backup and restore functionalities, users can easily safeguard their virtual machines and containers. Proxmox VE’s support for various storage options allows flexibility in choosing the most suitable storage solution for different needs.</p>
+      <p>The availability of different Proxmox VE versions ensures users can choose the version that best fits their requirements, with the latest version providing the latest features and security updates. The platform’s active open-source community ensures ongoing development and support.</p>
+      <p>Overall, Proxmox VE is widely used in data centers, businesses, educational institutions, and cloud service providers, offering an efficient and reliable solution for managing virtualized environments. It is essential to consult the official Proxmox VE documentation for up-to-date installation instructions, best practices, and feature details to make the most of this robust virtualization platform.</p></div>
+<div class="prevnext"><a href="https://abith.dev/blog/comparing-spotify-premium-and-youtube-premium-which-one-s-right-for-you/"><span class="meta">← Previous article</span><strong>Comparing Spotify Premium and YouTube Premium: Which One&#x27;s Right for You?</strong></a><a class="next" href="https://abith.dev/blog/evolution-of-5g/"><span class="meta">Next article →</span><strong>Evolution of 5G</strong></a></div>
+<div class="related"><h2>More in Networking &amp; Systems</h2><a class="related-row" href="https://abith.dev/blog/evolution-of-5g/"><strong>Evolution of 5G</strong><span>Networking &amp; Systems · 29 Jul 2023</span></a><a class="related-row" href="https://abith.dev/blog/simple-introduction-to-cloud-computing/"><strong>Simple Introduction to Cloud Computing</strong><span>Networking &amp; Systems · 24 Jul 2023</span></a></div>
+<p class="back"><a href="https://abith.dev/">← Back to abith.dev</a></p>
+</article></main>
+<footer><div class="wrap">
+<span>© 2026 ABIDH TECH. Byte by byte, we make IT right. · Abith Ahamed</span>
+<span>ABIDH TECH Blog</span>
+</div></footer>
+</body>
+</html>
