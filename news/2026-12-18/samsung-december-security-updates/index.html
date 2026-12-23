@@ -23,32 +23,64 @@
 <meta name="twitter:image" content="https://abith.dev/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="/news/article.css" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,800;0,900;1,500;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Franklin:wght@400;500;600;700;800&family=Poppins:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/news/article.css?v=2" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Samsung pushes its December security patch to Galaxy tablets, foldables and mid-range phones", "description": "Samsung has started rolling out its December security patch, fixing 49 vulnerabilities, across the Galaxy Tab S10 and S11 tablets, the Galaxy A57, A56 and…", "datePublished": "2026-12-18T07:00:00+13:00", "author": {"@type": "Person", "name": "Abith Ahamed", "url": "https://abith.dev"}, "publisher": {"@type": "Organization", "name": "ABIDH TECH", "url": "https://abith.dev", "logo": {"@type": "ImageObject", "url": "https://abith.dev/favicon.svg"}}, "mainEntityOfPage": "https://abith.dev/news/2026-12-18/samsung-december-security-updates/"}</script>
 </head>
 <body>
 <header class="art-head"><div class="wrap">
-<a class="brand" href="https://abith.dev/"><img src="/favicon.svg" alt="ABIDH TECH logo" /><span>ABIDH TECH</span> <small>NEWS</small></a>
-<a class="home-link" href="https://abith.dev/">← abith.dev</a>
+<div class="head-left">
+<a class="ghost back-link" href="https://abith.dev/">← Homepage</a>
+<a class="brand-lockup" href="https://abith.dev/" aria-label="ABIDH TECH home"><img class="brand-logo brand-logo-dark" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ABIDH TECH logo" /><img class="brand-logo brand-logo-light" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" /><span class="brand-text"><svg class="brand-wordmark" viewBox="0 0 729 100" aria-hidden="true" focusable="false">
+          <g class="wm-main">
+            <path d="M0 100 L29 0 L51 0 L80 100 L61 100 L40 36 L19 100 Z M38 61 L57 61 L62 78 L32 78 Z"/>
+            <path fill-rule="evenodd" transform="translate(91 0)" d="M0 0 H45 C64 0 72 12 72 27 C72 40 65 49 54 52 C67 55 74 64 74 76 C74 90 65 100 46 100 H0 V53 H17 V43 H0 Z M17 17 H43 C53 17 55 22 55 28 C55 35 52 40 43 40 H17 Z M17 60 H45 C55 60 57 66 57 72 C57 79 53 83 45 83 H17 Z"/>
+            <rect x="176" y="0" width="17" height="100"/>
+            <path fill-rule="evenodd" transform="translate(204 0)" d="M0 0 H40 C64 0 78 20 78 50 C78 80 64 100 40 100 H0 V36 H17 V17 H0 Z M17 17 H38 C52 17 61 31 61 50 C61 69 52 83 38 83 H17 Z"/>
+            <path transform="translate(293 0)" d="M0 0 H17 V42 H59 V0 H76 V100 H59 V58 H17 V100 H0 Z"/>
+          </g>
+          <g class="wm-tech">
+            <path transform="translate(398 0)" d="M0 0 H74 V17 H45.5 V100 H28.5 V17 H0 Z"/>
+            <path transform="translate(483 0)" d="M0 42 H62 V58 H17 V83 H68 V100 H0 Z"/>
+            <path transform="translate(562 0)" d="M80 22 A40 50 0 1 0 80 78 L63 78 A23 33 0 1 1 63 22 Z"/>
+            <path transform="translate(653 0)" d="M0 0 H17 V42 H59 V0 H76 V100 H59 V58 H17 V100 H0 Z"/>
+          </g>
+          <rect class="wm-bar" x="483" y="0" width="68" height="17"/>
+        </svg><span class="brand-tag">Byte by Byte, We Make IT Right!</span></span></a>
+</div>
 <div class="head-tools" role="group" aria-label="Reading options">
-<select id="fontSelect" aria-label="Reading font">
-<option value="serif">Serif</option>
-<option value="sans">Sans</option>
-<option value="mono">Mono</option>
-</select>
-<button type="button" data-font-dec aria-label="Decrease text size">A−</button>
-<button type="button" data-font-reset aria-label="Reset text size">100%</button>
-<button type="button" data-font-inc aria-label="Increase text size">A+</button>
-<button type="button" data-spacing aria-pressed="false">Spacing</button>
-<span class="theme-wrap"><button type="button" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Appearance and theme"><span class="swatch-dot" aria-hidden="true"></span>Theme</button>
-<div class="theme-pop" id="themePop" role="dialog" aria-label="Appearance">
+<span class="pop-wrap"><button type="button" class="ghost" id="fontBtn" aria-expanded="false" aria-controls="fontPop" aria-label="Font options"><span aria-hidden="true">Aa</span>Font</button>
+<div class="pop" id="fontPop" role="dialog" aria-label="Font">
+<p class="pop-label">Font</p>
+<div class="mode-seg" role="group" aria-label="Reading font">
+<button type="button" data-font="serif">Serif</button>
+<button type="button" data-font="sans">Sans</button>
+<button type="button" data-font="mono">Mono</button>
+</div></div></span>
+<button type="button" class="ghost" data-font-dec aria-label="Decrease text size">A−</button>
+<button type="button" class="ghost" data-font-reset aria-label="Reset text size">100%</button>
+<button type="button" class="ghost" data-font-inc aria-label="Increase text size">A+</button>
+<button type="button" class="ghost" data-spacing aria-pressed="false">Spacing</button>
+<span class="pop-wrap"><button type="button" class="ghost" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Appearance and theme colors"><span class="swatch-dot" aria-hidden="true"></span>Theme</button>
+<div class="pop" id="themePop" role="dialog" aria-label="Appearance and Theme Color">
 <p class="pop-label">Appearance</p>
 <div class="mode-seg" role="group" aria-label="Display mode">
 <button type="button" data-mode="lights-out">Lights Out</button>
 <button type="button" data-mode="dim">Dim</button>
 <button type="button" data-mode="light">Light</button>
-</div></div></span>
+</div>
+<p class="pop-label">Theme Color</p>
+<div class="swatch-grid" role="group" aria-label="Accent color">
+<button type="button" class="swatch-btn" data-accent="blue" aria-label="Blue"><span style="background:#0071e3"></span></button>
+<button type="button" class="swatch-btn" data-accent="pink" aria-label="Pink"><span style="background:#ff375f"></span></button>
+<button type="button" class="swatch-btn" data-accent="red" aria-label="Red"><span style="background:#ff453a"></span></button>
+<button type="button" class="swatch-btn" data-accent="yellow" aria-label="Yellow"><span style="background:#ffd60a"></span></button>
+<button type="button" class="swatch-btn" data-accent="purple" aria-label="Purple"><span style="background:#bf5af2"></span></button>
+<button type="button" class="swatch-btn" data-accent="black" aria-label="Black"><span style="background:#111114"></span></button>
+<button type="button" class="swatch-btn" data-accent="white" aria-label="White"><span style="background:#ffffff"></span></button>
+</div>
+<p class="pop-note">Applies to Blog, News, Portfolio &amp; QKD Lab</p>
+</div></span>
 </div>
 </div></header>
 <main><div class="layout"><article>
@@ -74,18 +106,18 @@
   var art=document.querySelector("article");
   var head=document.querySelector(".head-tools");
   if(!art||!head)return;
-  var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out"};
+  var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out",accent:"blue"};
   try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)prefs=s;}catch(e){}
   if(!prefs.theme)prefs.theme="lights-out";
   if(!prefs.font)prefs.font="serif";
+  if(!prefs.accent)prefs.accent="blue";
   function apply(){
     art.classList.toggle("font-sans",prefs.font==="sans");
     art.classList.toggle("font-mono",prefs.font==="mono");
     art.classList.toggle("relaxed",!!prefs.relaxed);
     art.style.setProperty("--afs",prefs.scale.toFixed(2));
     document.documentElement.setAttribute("data-theme",prefs.theme);
-    var fs=head.querySelector("#fontSelect");
-    if(fs)fs.value=prefs.font;
+    document.documentElement.setAttribute("data-accent",prefs.accent);
     var r=head.querySelector("[data-font-reset]");
     if(r)r.textContent=Math.round(prefs.scale*100)+"%";
     var sp=head.querySelector("[data-spacing]");
@@ -93,13 +125,24 @@
     head.querySelectorAll("[data-mode]").forEach(function(b){
       b.classList.toggle("active",b.getAttribute("data-mode")===prefs.theme);
     });
+    head.querySelectorAll("[data-font]").forEach(function(b){
+      b.classList.toggle("active",b.getAttribute("data-font")===prefs.font);
+    });
+    head.querySelectorAll("[data-accent]").forEach(function(b){
+      b.classList.toggle("active",b.getAttribute("data-accent")===prefs.accent);
+    });
     try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}
   }
-  var pop=head.querySelector("#themePop");
-  var tbtn=head.querySelector("#themeBtn");
-  function closePop(){pop.classList.remove("open");tbtn.setAttribute("aria-expanded","false");}
-  function togglePop(){var open=pop.classList.toggle("open");tbtn.setAttribute("aria-expanded",open?"true":"false");}
-  head.querySelector("#fontSelect").addEventListener("change",function(e){prefs.font=e.target.value;apply();});
+  function closePops(){
+    head.querySelectorAll(".pop.open").forEach(function(p){p.classList.remove("open");});
+    head.querySelectorAll("[aria-controls]").forEach(function(b){b.setAttribute("aria-expanded","false");});
+  }
+  function togglePop(btn){
+    var pop=document.getElementById(btn.getAttribute("aria-controls"));
+    var wasOpen=pop.classList.contains("open");
+    closePops();
+    if(!wasOpen){pop.classList.add("open");btn.setAttribute("aria-expanded","true");}
+  }
   head.addEventListener("click",function(e){
     var b=e.target.closest("button");
     if(!b)return;
@@ -107,13 +150,15 @@
     else if(b.hasAttribute("data-font-inc"))prefs.scale=Math.min(1.5,+(prefs.scale+.1).toFixed(2));
     else if(b.hasAttribute("data-font-reset"))prefs.scale=1;
     else if(b.hasAttribute("data-spacing"))prefs.relaxed=!prefs.relaxed;
-    else if(b.hasAttribute("data-mode")){prefs.theme=b.getAttribute("data-mode");closePop();}
-    else if(b.id==="themeBtn"){togglePop();return;}
+    else if(b.hasAttribute("data-mode")){prefs.theme=b.getAttribute("data-mode");closePops();}
+    else if(b.hasAttribute("data-font")){prefs.font=b.getAttribute("data-font");closePops();}
+    else if(b.hasAttribute("data-accent"))prefs.accent=b.getAttribute("data-accent");
+    else if(b.getAttribute("aria-controls")){togglePop(b);return;}
     else return;
     apply();
   });
-  document.addEventListener("click",function(e){if(!head.contains(e.target))closePop();});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();});
+  document.addEventListener("click",function(e){if(!head.contains(e.target))closePops();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePops();});
   apply();
 })();
 </script>
