@@ -1542,6 +1542,7 @@ function applyAppearance(mode, accent, notify){
   appearance.accent = ACCENTS.indexOf(accent) > -1 ? accent : "blue";
   document.documentElement.setAttribute("data-theme", appearance.mode);
   document.documentElement.setAttribute("data-accent", appearance.accent);
+  try{ localStorage.setItem("abith-theme", JSON.stringify({mode:appearance.mode, accent:appearance.accent})); }catch(e){}
   document.querySelectorAll(".mode-seg button").forEach(function(b){ b.classList.toggle("active", b.dataset.mode === appearance.mode); });
   document.querySelectorAll(".swatch-btn").forEach(function(b){ b.classList.toggle("active", b.dataset.accent === appearance.accent); });
   syncQkdTheme();
@@ -1837,7 +1838,8 @@ document.getElementById("topBtn").onclick = function(){ window.scrollTo({ top:0,
   document.getElementById("datelineDate").textContent = dateStr;
   document.getElementById("mastDate").textContent = dateStr;
   document.getElementById("secnavNote").textContent = dateStr;
-  applyAppearance("lights-out", "blue", false);
+  var savedTheme=null; try{ savedTheme=JSON.parse(localStorage.getItem("abith-theme")||"null"); }catch(e){ savedTheme=null; }
+  applyAppearance(savedTheme&&savedTheme.mode, savedTheme&&savedTheme.accent, false);
   applyReaderPrefs();
   render();
 })();
