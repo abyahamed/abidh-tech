@@ -29,37 +29,27 @@
 </head>
 <body>
 <header class="art-head"><div class="wrap">
-<a class="ghost back-link" href="https://abith.dev/" aria-label="Back to abith.dev">←</a>
+<a class="brand" href="https://abith.dev/"><img src="/favicon.svg" alt="ABIDH TECH logo" /><span>ABIDH TECH</span> <small>BLOG</small></a>
+<a class="home-link" href="https://abith.dev/">← abith.dev</a>
 <div class="head-tools" role="group" aria-label="Reading options">
 <select id="fontSelect" aria-label="Reading font">
 <option value="serif">Serif</option>
 <option value="sans">Sans</option>
 <option value="mono">Mono</option>
 </select>
-<button type="button" class="ghost" data-font-dec aria-label="Decrease text size">A−</button>
-<button type="button" class="ghost" data-font-reset aria-label="Reset text size">100%</button>
-<button type="button" class="ghost" data-font-inc aria-label="Increase text size">A+</button>
-<button type="button" class="ghost" data-spacing aria-pressed="false">Spacing</button>
-<span class="theme-wrap"><button type="button" class="ghost" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Appearance and theme colors"><span class="swatch-dot" aria-hidden="true"></span>Theme</button>
-<div class="theme-pop" id="themePop" role="dialog" aria-label="Appearance and Theme Color">
+<button type="button" data-font-dec aria-label="Decrease text size">A−</button>
+<button type="button" data-font-reset aria-label="Reset text size">100%</button>
+<button type="button" data-font-inc aria-label="Increase text size">A+</button>
+<button type="button" data-spacing aria-pressed="false">Spacing</button>
+<span class="theme-wrap"><button type="button" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Appearance and theme"><span class="swatch-dot" aria-hidden="true"></span>Theme</button>
+<div class="theme-pop" id="themePop" role="dialog" aria-label="Appearance">
 <p class="pop-label">Appearance</p>
 <div class="mode-seg" role="group" aria-label="Display mode">
 <button type="button" data-mode="lights-out">Lights Out</button>
 <button type="button" data-mode="dim">Dim</button>
 <button type="button" data-mode="light">Light</button>
-</div>
-<p class="pop-label">Theme Color</p>
-<div class="swatch-grid" role="group" aria-label="Accent color">
-<button type="button" class="swatch-btn" data-accent="blue" aria-label="Blue"><span style="background:#0071e3"></span></button>
-<button type="button" class="swatch-btn" data-accent="pink" aria-label="Pink"><span style="background:#ff375f"></span></button>
-<button type="button" class="swatch-btn" data-accent="red" aria-label="Red"><span style="background:#ff453a"></span></button>
-<button type="button" class="swatch-btn" data-accent="yellow" aria-label="Yellow"><span style="background:#ffd60a"></span></button>
-<button type="button" class="swatch-btn" data-accent="purple" aria-label="Purple"><span style="background:#bf5af2"></span></button>
-<button type="button" class="swatch-btn" data-accent="black" aria-label="Black"><span style="background:#111114"></span></button>
-<button type="button" class="swatch-btn" data-accent="white" aria-label="White"><span style="background:#ffffff"></span></button>
 </div></div></span>
 </div>
-<a class="brand-lockup" href="https://abith.dev/" aria-label="ABIDH TECH home"><img class="brand-logo brand-logo-dark" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ABIDH TECH logo" /><img class="brand-logo brand-logo-light" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" aria-hidden="true" /></a>
 </div></header>
 <main><div class="layout"><article>
 <p class="kicker">Artificial Intelligence</p>
@@ -90,18 +80,16 @@
   var art=document.querySelector("article");
   var head=document.querySelector(".head-tools");
   if(!art||!head)return;
-  var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out",accent:"blue"};
+  var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out"};
   try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)prefs=s;}catch(e){}
   if(!prefs.theme)prefs.theme="lights-out";
   if(!prefs.font)prefs.font="serif";
-  if(!prefs.accent)prefs.accent="blue";
   function apply(){
     art.classList.toggle("font-sans",prefs.font==="sans");
     art.classList.toggle("font-mono",prefs.font==="mono");
     art.classList.toggle("relaxed",!!prefs.relaxed);
     art.style.setProperty("--afs",prefs.scale.toFixed(2));
     document.documentElement.setAttribute("data-theme",prefs.theme);
-    document.documentElement.setAttribute("data-accent",prefs.accent);
     var fs=head.querySelector("#fontSelect");
     if(fs)fs.value=prefs.font;
     var r=head.querySelector("[data-font-reset]");
@@ -110,9 +98,6 @@
     if(sp){sp.setAttribute("aria-pressed",prefs.relaxed?"true":"false");sp.classList.toggle("active",!!prefs.relaxed);}
     head.querySelectorAll("[data-mode]").forEach(function(b){
       b.classList.toggle("active",b.getAttribute("data-mode")===prefs.theme);
-    });
-    head.querySelectorAll("[data-accent]").forEach(function(b){
-      b.classList.toggle("active",b.getAttribute("data-accent")===prefs.accent);
     });
     try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}
   }
@@ -129,7 +114,6 @@
     else if(b.hasAttribute("data-font-reset"))prefs.scale=1;
     else if(b.hasAttribute("data-spacing"))prefs.relaxed=!prefs.relaxed;
     else if(b.hasAttribute("data-mode")){prefs.theme=b.getAttribute("data-mode");closePop();}
-    else if(b.hasAttribute("data-accent"))prefs.accent=b.getAttribute("data-accent");
     else if(b.id==="themeBtn"){togglePop();return;}
     else return;
     apply();
