@@ -56,6 +56,10 @@ body{ margin:0; background:var(--paper); color:var(--ink); font-family:var(--san
 button{ font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
 button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){ min-height:2.25rem; }
 a{ color:var(--accent); text-decoration:none; }
+a.news-row,a.news-lead-main,a.rail-news-item,a.lead-story,a.rail-story,a.grid-card,a.story-row,a.related-row,#readerNav a{ color:var(--ink); text-decoration:none; }
+a.news-row:hover,a.news-lead-main:hover,a.rail-news-item:hover,a.lead-story:hover,a.rail-story:hover,a.grid-card:hover,a.story-row:hover,a.related-row:hover,#readerNav a:hover{ text-decoration:none; }
+a.hot-item{ color:var(--accent-ink); text-decoration:none; }
+a.hot-item:hover{ text-decoration:none; }
 a:hover{ text-decoration:underline; }
 img{ max-width:100%; display:block; }
 .wrap{ max-width:1240px; margin:0 auto; padding:0 22px; }
@@ -197,10 +201,10 @@ main{ min-height:60vh; }
 .wire-list{ list-style:none; margin:0; padding:0; counter-reset:wire; }
 .wire-list li{ border-top:1px solid var(--line); }
 .wire-list li:first-child{ border-top:0; }
-.wire-list button{ display:flex; gap:14px; width:100%; text-align:left; padding:13px 0; align-items:flex-start; }
+.wire-list a{ display:flex; gap:14px; width:100%; text-align:left; padding:13px 0; align-items:flex-start; }
 .wire-list .num{ font-family:var(--display); font-weight:900; font-size:1.7rem; line-height:1; color:var(--accent); min-width:34px; }
 .wire-list .wtitle{ font-family:var(--display); font-weight:700; font-size:1.02rem; line-height:1.3; display:block; color:var(--ink); }
-.wire-list button:hover .wtitle{ color:var(--accent); }
+.wire-list a:hover .wtitle{ color:var(--accent); }
 .rail-news-item{ display:block; width:100%; text-align:left; padding:11px 0; border-top:1px solid var(--line); }
 .rail-news-item strong{ font-family:var(--serif); font-weight:600; font-size:.96rem; line-height:1.35; display:block; color:var(--ink); }
 .rail-news-item:hover strong{ color:var(--accent); }
@@ -1208,27 +1212,27 @@ function blogHTML(){
   var wire = ARTICLES.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,5);
   var railNews = NEWS_ITEMS.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,3);
 
-  var leadHTML = '<div class="front-col lead-col"><button type="button" class="lead-story" data-slug="' + esc(lead.slug) + '" aria-label="Read: ' + esc(lead.title) + '">' +
+  var leadHTML = '<div class="front-col lead-col"><a class="lead-story" href="' + blogURL(lead) + '" target="_blank" rel="noopener" aria-label="Read: ' + esc(lead.title) + '">' +
     '<span class="kicker">Featured · ' + esc(lead.cat) + '</span><h1>' + esc(lead.title) + '</h1>' +
     '<p class="deck">' + esc(lead.desc) + '</p>' +
     '<span class="lead-media" style="display:block"><img src="' + esc(imgSrc(lead.leadImg || lead.img)) + '" alt=""></span>' +
-    bylineHTML(lead) + '<span class="read-link">Continue reading →</span></button>' +
+    bylineHTML(lead) + '<span class="read-link">Continue reading →</span></a>' +
     '<div class="lead-dots" role="group" aria-label="Featured stories">' + top.map(function(a,i){ return '<button type="button" data-lead="' + i + '" class="' + (i===state.leadIdx ? "active" : "") + '" aria-label="Featured story ' + (i+1) + ': ' + esc(a.title) + '">' + (i+1) + '</button>'; }).join("") + '<span class="rot-note">The lead story rotates — choose a number to pin one.</span></div></div>';
 
   var leftRail = '<div class="front-col rail-l">' + railStories.map(function(a,i){
-    return '<button type="button" class="rail-story" data-slug="' + esc(a.slug) + '">' + (i===0 ? '<span class="rthumb" style="display:block"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span>' : '') +
-      '<span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><p class="meta" style="margin-top:8px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</p></button>';
+    return '<a class="rail-story" href="' + blogURL(a) + '" target="_blank" rel="noopener">' + (i===0 ? '<span class="rthumb" style="display:block"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span>' : '') +
+      '<span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><p class="meta" style="margin-top:8px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</p></a>';
   }).join("") + '</div>';
 
   var rightRail = '<div class="front-col"><h2 class="rail-title">Most Recent <span>' + ARTICLES.length + ' articles</span></h2><ol class="wire-list">' +
-    wire.map(function(a,i){ return '<li><button type="button" data-slug="' + esc(a.slug) + '"><span class="num">' + (i+1) + '</span><span><span class="wtitle">' + esc(a.title) + '</span><span class="meta" style="display:block;margin-top:3px">' + esc(a.cat) + ' · ' + dateFmt(a.date) + '</span></span></button></li>'; }).join("") +
+    wire.map(function(a,i){ return '<li><a href="' + blogURL(a) + '" target="_blank" rel="noopener"><span class="num">' + (i+1) + '</span><span><span class="wtitle">' + esc(a.title) + '</span><span class="meta" style="display:block;margin-top:3px">' + esc(a.cat) + ' · ' + dateFmt(a.date) + '</span></span></a></li>'; }).join("") +
     '</ol><h2 class="rail-title" style="margin-top:22px">In the News</h2>' +
-    railNews.map(function(n){ return '<button type="button" class="rail-news-item" data-railnews="' + esc(n.id) + '"><span class="kicker" style="font-size:.64rem">' + esc(n.cat) + '</span><strong>' + esc(n.title) + '</strong><span class="meta" style="display:block;margin-top:3px">' + dateFmt(n.date) + '</span></button>'; }).join("") +
+    railNews.map(function(n){ return '<a class="rail-news-item" href="' + newsURL(n) + '" target="_blank" rel="noopener"><span class="kicker" style="font-size:.64rem">' + esc(n.cat) + '</span><strong>' + esc(n.title) + '</strong><span class="meta" style="display:block;margin-top:3px">' + dateFmt(n.date) + '</span></a>'; }).join("") +
     '<button type="button" class="read-link" data-view="news" style="padding:0">All of today\u2019s news →</button></div>';
 
   var front = '<div class="front">' + leftRail + leadHTML + rightRail + '</div>';
   var more = moreStories.length ? '<div class="more-row">' + moreStories.map(function(a){
-    return '<button type="button" class="rail-story" data-slug="' + esc(a.slug) + '"><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><p class="meta" style="margin-top:8px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</p></button>';
+    return '<a class="rail-story" href="' + blogURL(a) + '" target="_blank" rel="noopener"><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><p class="meta" style="margin-top:8px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</p></a>';
   }).join("") + '</div>' : '';
 
   var bodyHTML;
@@ -1236,11 +1240,11 @@ function blogHTML(){
     bodyHTML = '<div class="empty"><p>No articles match that search.</p><button type="button" data-clear-blog>Clear search &amp; filters</button></div>';
   } else if (state.layout === "grid"){
     bodyHTML = '<div class="grid-view">' + list.map(function(a){
-      return '<button type="button" class="grid-card" data-slug="' + esc(a.slug) + '"><span class="gthumb" style="display:block"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</p></button>';
+      return '<a class="grid-card" href="' + blogURL(a) + '" target="_blank" rel="noopener"><span class="gthumb" style="display:block"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</p></a>';
     }).join("") + '</div>';
   } else {
     bodyHTML = '<div class="index-list">' + list.map(function(a){
-      return '<button type="button" class="story-row" data-slug="' + esc(a.slug) + '"><span><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><span class="meta" style="display:block;margin-top:9px">By Abith Ahamed · ' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</span></span><span class="sthumb"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span></button>';
+      return '<a class="story-row" href="' + blogURL(a) + '" target="_blank" rel="noopener"><span><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><span class="meta" style="display:block;margin-top:9px">By Abith Ahamed · ' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</span></span><span class="sthumb"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span></a>';
     }).join("") + '</div>';
   }
 
@@ -1309,13 +1313,13 @@ function newsHTML(){
   var hotHTML = '<section class="hot-news" aria-label="Hot news"><div class="hot-news-head">' +
     '<span class="hot-news-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>Hot news</span></div>' +
     '<div class="hot-list">' + hotItems.map(function(n, i){
-      return '<button type="button" class="hot-item" data-news="' + esc(n.id) + '"><span class="num">' + (i + 1) + '</span><span class="htitle">' + esc(n.title) + '</span></button>';
+      return '<a class="hot-item" href="' + newsURL(n) + '" target="_blank" rel="noopener"><span class="num">' + (i + 1) + '</span><span class="htitle">' + esc(n.title) + '</span></a>';
     }).join("") + '</div></section>';
   /* Top Story: text on the left (opens the story), Hot News box on the
      right where the Why it matters panel was — no Why it matters here. */
-  var leadHTML = lead ? '<div class="news-lead"><button type="button" class="news-lead-main" data-news="' + esc(lead.id) + '"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="sum">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></button>' + hotHTML + '</div>' : '';
+  var leadHTML = lead ? '<div class="news-lead"><a class="news-lead-main" href="' + newsURL(lead) + '" target="_blank" rel="noopener"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="sum">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></a>' + hotHTML + '</div>' : '';
   var mainRows = rest.map(function(n){
-    return '<button type="button" class="news-row" data-news="' + esc(n.id) + '"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp4">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p><p class="why-line"><strong>Why it matters:</strong> ' + esc(n.why) + '</p></button>';
+    return '<a class="news-row" href="' + newsURL(n) + '" target="_blank" rel="noopener"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp4">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p><p class="why-line"><strong>Why it matters:</strong> ' + esc(n.why) + '</p></a>';
   }).join("");
   /* Today's date, computed at render so both boxes below roll forward
      every day on their own — no fixed date anywhere. The benchmark
@@ -1405,7 +1409,7 @@ function newsHTML(){
       return '<li><button type="button" data-newscat="' + esc(c) + '" class="' + (c===state.newsCat?"active":"") + '"><span>' + esc(c) + '</span><span class="cnt">' + cnt + '</span></button></li>';
     }).join("") + '</ul>' +
     '<h2 class="rail-title">Most Recent</h2>' + NEWS_ITEMS.slice().sort(function(a,b){ return b.date.localeCompare(a.date); }).slice(0,5).map(function(n){
-      return '<button type="button" class="rail-news-item" data-news="' + esc(n.id) + '"><strong>' + esc(n.title) + '</strong><span class="meta" style="display:block;margin-top:3px">' + esc(n.cat) + ' · ' + dateFmt(n.date) + '</span></button>';
+      return '<a class="rail-news-item" href="' + newsURL(n) + '" target="_blank" rel="noopener"><strong>' + esc(n.title) + '</strong><span class="meta" style="display:block;margin-top:3px">' + esc(n.cat) + ' · ' + dateFmt(n.date) + '</span></a>';
     }).join("") + benchHTML + tipHTML + '</div>';
   return '<div class="section-head"><h2 class="section-title">News</h2><p class="meta">' + items.length + ' of ' + NEWS_ITEMS.length + ' stories · Updated daily</p></div>' +
   '<div class="toolbar" style="margin-top:14px"><div class="controls"><input id="newsQ" type="search" placeholder="Search the news" value="' + esc(state.newsQ) + '" aria-label="Search the news"><select id="newsSort" aria-label="Sort news"><option value="new"' + (state.newsSort==="new"?" selected":"") + '>Newest first</option><option value="old"' + (state.newsSort==="old"?" selected":"") + '>Oldest first</option></select></div></div>' +
@@ -1591,7 +1595,7 @@ function tickerStep(d){ tickerIdx = (tickerIdx + d + tickerItems.length) % ticke
 function restartTicker(){ clearInterval(tickerTimer); tickerTimer = setInterval(function(){ if (!document.hidden && state.view !== "lab"){ tickerIdx = (tickerIdx+1) % tickerItems.length; renderTicker(); } }, 6000); }
 document.getElementById("tickerMain").addEventListener("click", function(){
   var n = tickerItems[tickerIdx % tickerItems.length];
-  if (n){ if (state.view !== "news") show("news"); openNews(n.id); }
+  if (n){ window.open(newsURL(n), "_blank", "noopener"); }
 });
 document.getElementById("tickerPrev").addEventListener("click", function(){ tickerStep(-1); });
 document.getElementById("tickerNext").addEventListener("click", function(){ tickerStep(1); });
@@ -1656,12 +1660,6 @@ main.addEventListener("click", function(e){
   }
   var leadBtn = e.target.closest("[data-lead]");
   if (leadBtn){ state.leadIdx = parseInt(leadBtn.dataset.lead, 10) || 0; render(); return; }
-  var railNews = e.target.closest("[data-railnews]");
-  if (railNews){ var rid = railNews.dataset.railnews; show("news"); openNews(rid); return; }
-  var slugEl = e.target.closest("[data-slug]");
-  if (slugEl) return openArticle(slugEl.dataset.slug);
-  var newsEl = e.target.closest("[data-news]");
-  if (newsEl) return openNews(newsEl.dataset.news);
   var viewEl = e.target.closest("[data-view]");
   if (viewEl) return show(viewEl.dataset.view);
   var catEl = e.target.closest("[data-cat]");
@@ -1725,6 +1723,8 @@ readerScroll.addEventListener("scroll", updateReaderProgress, { passive:true });
 function openOverlay(id){ document.getElementById(id).classList.add("open"); document.body.style.overflow = "hidden"; }
 function closeOverlay(id){ document.getElementById(id).classList.remove("open"); if (!document.querySelector(".overlay.open")) document.body.style.overflow = ""; }
 
+function newsURL(n){ return "/news/" + n.date + "/" + n.id.replace(/-\d{4}-\d{2}-\d{2}$/, "") + "/"; }
+function blogURL(a){ return "/blog/" + a.slug + "/"; }
 function openArticle(slug){
   var a = null;
   for (var i=0;i<ARTICLES.length;i++) if (ARTICLES[i].slug === slug) a = ARTICLES[i];
@@ -1744,21 +1744,19 @@ function openArticle(slug){
   var prev = idx > 0 ? list[idx-1] : null;
   var next = (idx >= 0 && idx < list.length-1) ? list[idx+1] : null;
   document.getElementById("readerNav").innerHTML =
-    (prev ? '<button type="button" data-open-slug="' + esc(prev.slug) + '"><span class="meta">← Previous article</span><strong>' + esc(prev.title) + '</strong></button>' : '<span></span>') +
-    (next ? '<button type="button" class="next" data-open-slug="' + esc(next.slug) + '"><span class="meta">Next article →</span><strong>' + esc(next.title) + '</strong></button>' : '<span></span>');
+    (prev ? '<a href="' + blogURL(prev) + '" target="_blank" rel="noopener"><span class="meta">← Previous article</span><strong>' + esc(prev.title) + '</strong></a>' : '<span></span>') +
+    (next ? '<a class="next" href="' + blogURL(next) + '" target="_blank" rel="noopener"><span class="meta">Next article →</span><strong>' + esc(next.title) + '</strong></a>' : '<span></span>');
   var related = ARTICLES.filter(function(x){ return x.cat === a.cat && x.slug !== slug; }).slice(0,3);
   if (!related.length) related = ARTICLES.filter(function(x){ return x.slug !== slug; }).slice(0,3);
   document.getElementById("relatedBox").innerHTML = related.length ?
     '<h3>Related Reading</h3>' + related.map(function(r){
-      return '<button type="button" class="related-row" data-open-slug="' + esc(r.slug) + '"><span class="kicker" style="font-size:.64rem">' + esc(r.cat) + '</span><strong>' + esc(r.title) + '</strong><span class="meta" style="display:block;margin-top:4px">' + dateFmt(r.date) + ' · ' + esc(r.readTime) + '</span></button>';
+      return '<a class="related-row" href="' + blogURL(r) + '" target="_blank" rel="noopener"><span class="kicker" style="font-size:.64rem">' + esc(r.cat) + '</span><strong>' + esc(r.title) + '</strong><span class="meta" style="display:block;margin-top:4px">' + dateFmt(r.date) + ' · ' + esc(r.readTime) + '</span></a>';
     }).join("") : "";
   openOverlay("reader");
   readerScroll.scrollTop = 0;
   applyReaderPrefs(); updateReaderProgress();
 }
 document.getElementById("reader").addEventListener("click", function(e){
-  var s = e.target.closest("[data-open-slug]");
-  if (s){ openArticle(s.dataset.openSlug); return; }
   if (e.target.id === "reader" || e.target.id === "readerScroll") closeOverlay("reader");
 });
 document.getElementById("closeArticle").onclick = function(){ closeOverlay("reader"); state.currentSlug = null; };
@@ -1778,14 +1776,12 @@ function openNews(id){
   var rel = NEWS_ITEMS.filter(function(x){ return x.cat === n.cat && x.id !== id; }).slice(0,3);
   document.getElementById("newsRelated").innerHTML = rel.length ?
     '<h3>More in ' + esc(n.cat) + '</h3>' + rel.map(function(r){
-      return '<button type="button" class="related-row" data-open-news="' + esc(r.id) + '"><strong>' + esc(r.title) + '</strong><span class="meta" style="display:block;margin-top:4px">' + dateFmt(r.date) + '</span></button>';
+      return '<a class="related-row" href="' + newsURL(r) + '" target="_blank" rel="noopener"><strong>' + esc(r.title) + '</strong><span class="meta" style="display:block;margin-top:4px">' + dateFmt(r.date) + '</span></a>';
     }).join("") : "";
   openOverlay("newsReader");
   document.getElementById("newsScroll").scrollTop = 0;
 }
 document.getElementById("newsReader").addEventListener("click", function(e){
-  var s = e.target.closest("[data-open-news]");
-  if (s){ openNews(s.dataset.openNews); return; }
   if (e.target.id === "newsReader" || e.target.id === "newsScroll") closeOverlay("newsReader");
 });
 document.getElementById("closeNews").onclick = function(){ closeOverlay("newsReader"); };
