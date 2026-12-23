@@ -1,6 +1,8 @@
 /* ABIDH TECH article pages — the popup reading pane as its own page.
    Tokens, base and reader rules copied verbatim from the 1pm homepage
-   (lights-out / blue accent). No theme switcher on these pages. */
+   (all 3 modes, all 7 accents — copied verbatim from the homepage,
+   so a non-blue accent actually renders). The reading pages read the
+   shared "abith-theme" key on load. */
 :root{
   --display:"Playfair Display",Georgia,"Times New Roman",serif;
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
@@ -12,7 +14,22 @@
   --reader-fsize:1.06rem;
 }
 [data-theme="lights-out"]{ color-scheme:dark; --paper:#000000; --elevated:#0a0a0b; --panel:#101011; --panel2:#18181a; --ink:#f4f4f0; --soft:#d9d9d3; --muted:#9c9c95; --line:rgba(255,255,255,.16); --line-strong:rgba(255,255,255,.38); --shadow:rgba(0,0,0,.65); }
-[data-theme="lights-out"][data-accent="blue"]{ --accent:#2997ff; --accent2:#0071e3; --accent-ink:#fff; --accent-soft:rgba(41,151,255,.16); --accent-border:rgba(41,151,255,.45); }
+[data-theme="dim"]{ color-scheme:dark; --paper:#10151d; --elevated:#151c28; --panel:#182130; --panel2:#1f2a3d; --ink:#f2f4f7; --soft:#ccd5e0; --muted:#8fa0b5; --line:rgba(160,185,215,.18); --line-strong:rgba(160,185,215,.4); --shadow:rgba(0,0,0,.5); }
+[data-theme="light"]{ color-scheme:light; --paper:#ffffff; --elevated:#ffffff; --panel:#f7f7f5; --panel2:#eeeeea; --ink:#121212; --soft:#333333; --muted:#727272; --line:rgba(18,18,18,.16); --line-strong:rgba(18,18,18,.45); --shadow:rgba(18,18,18,.22); }
+[data-theme="lights-out"][data-accent="blue"],[data-theme="dim"][data-accent="blue"]{ --accent:#2997ff; --accent2:#0071e3; --accent-ink:#fff; --accent-soft:rgba(41,151,255,.16); --accent-border:rgba(41,151,255,.45); }
+[data-theme="lights-out"][data-accent="pink"],[data-theme="dim"][data-accent="pink"]{ --accent:#ff6482; --accent2:#ec4899; --accent-ink:#fff; --accent-soft:rgba(255,55,95,.17); --accent-border:rgba(255,55,95,.45); }
+[data-theme="lights-out"][data-accent="red"],[data-theme="dim"][data-accent="red"]{ --accent:#ff6961; --accent2:#dc2626; --accent-ink:#fff; --accent-soft:rgba(255,69,58,.17); --accent-border:rgba(255,69,58,.45); }
+[data-theme="lights-out"][data-accent="yellow"],[data-theme="dim"][data-accent="yellow"]{ --accent:#ffd60a; --accent2:#f59e0b; --accent-ink:#111114; --accent-soft:rgba(255,214,10,.17); --accent-border:rgba(255,214,10,.48); }
+[data-theme="lights-out"][data-accent="purple"],[data-theme="dim"][data-accent="purple"]{ --accent:#cf7df5; --accent2:#9333ea; --accent-ink:#fff; --accent-soft:rgba(191,90,242,.17); --accent-border:rgba(191,90,242,.45); }
+[data-theme="lights-out"][data-accent="black"],[data-theme="dim"][data-accent="black"]{ --accent:#e5e5ea; --accent2:#a1a1aa; --accent-ink:#09090b; --accent-soft:rgba(255,255,255,.11); --accent-border:rgba(255,255,255,.32); }
+[data-theme="lights-out"][data-accent="white"],[data-theme="dim"][data-accent="white"]{ --accent:#ffffff; --accent2:#d1d5db; --accent-ink:#09090b; --accent-soft:rgba(255,255,255,.15); --accent-border:rgba(255,255,255,.45); }
+[data-theme="light"][data-accent="blue"]{ --accent:#0071e3; --accent2:#005bb5; --accent-ink:#fff; --accent-soft:rgba(0,113,227,.1); --accent-border:rgba(0,113,227,.35); }
+[data-theme="light"][data-accent="pink"]{ --accent:#d91b5c; --accent2:#be185d; --accent-ink:#fff; --accent-soft:rgba(217,27,92,.1); --accent-border:rgba(217,27,92,.35); }
+[data-theme="light"][data-accent="red"]{ --accent:#d70015; --accent2:#b91c1c; --accent-ink:#fff; --accent-soft:rgba(215,0,21,.09); --accent-border:rgba(215,0,21,.33); }
+[data-theme="light"][data-accent="yellow"]{ --accent:#b45309; --accent2:#92400e; --accent-ink:#fff; --accent-soft:rgba(217,119,6,.13); --accent-border:rgba(180,83,9,.36); }
+[data-theme="light"][data-accent="purple"]{ --accent:#7e22ce; --accent2:#6b21a8; --accent-ink:#fff; --accent-soft:rgba(126,34,206,.1); --accent-border:rgba(126,34,206,.35); }
+[data-theme="light"][data-accent="black"]{ --accent:#1d1d1f; --accent2:#000000; --accent-ink:#fff; --accent-soft:rgba(0,0,0,.07); --accent-border:rgba(0,0,0,.26); }
+[data-theme="light"][data-accent="white"]{ --accent:#3f3f46; --accent2:#18181b; --accent-ink:#fff; --accent-soft:rgba(0,0,0,.06); --accent-border:rgba(0,0,0,.2); }
 /* Reading font (set by the Font dropdown, persisted in localStorage). */
 html[data-font="serif"]{ --reader-font:var(--serif); --reader-fsize:1.06rem; }
 html[data-font="sans"]{ --reader-font:var(--sans); --reader-fsize:1rem; }
