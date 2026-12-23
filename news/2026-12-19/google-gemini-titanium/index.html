@@ -31,28 +31,31 @@
 <header class="art-head"><div class="wrap">
 <a class="brand" href="https://abith.dev/"><img src="/favicon.svg" alt="ABIDH TECH logo" /><span>ABIDH TECH</span> <small>NEWS</small></a>
 <a class="home-link" href="https://abith.dev/">← abith.dev</a>
+<div class="head-tools" role="group" aria-label="Reading options">
+<select id="fontSelect" aria-label="Reading font">
+<option value="serif">Serif</option>
+<option value="sans">Sans</option>
+<option value="mono">Mono</option>
+</select>
+<button type="button" data-font-dec aria-label="Decrease text size">A−</button>
+<button type="button" data-font-reset aria-label="Reset text size">100%</button>
+<button type="button" data-font-inc aria-label="Increase text size">A+</button>
+<button type="button" data-spacing aria-pressed="false">Spacing</button>
+<span class="theme-wrap"><button type="button" id="themeBtn" aria-expanded="false" aria-controls="themePop" aria-label="Appearance and theme"><span class="swatch-dot" aria-hidden="true"></span>Theme</button>
+<div class="theme-pop" id="themePop" role="dialog" aria-label="Appearance">
+<p class="pop-label">Appearance</p>
+<div class="mode-seg" role="group" aria-label="Display mode">
+<button type="button" data-mode="lights-out">Lights Out</button>
+<button type="button" data-mode="dim">Dim</button>
+<button type="button" data-mode="light">Light</button>
+</div></div></span>
+</div>
 </div></header>
 <main><div class="layout"><article>
 <p class="kicker">AI Industry</p>
 <h1>Google&#x27;s cyber-defence model is now limited to vetted partners</h1>
 <p class="meta">19 Dec 2026 · ABIDH TECH News</p>
 <p class="byline">By Abith Ahamed</p>
-<div class="read-tools" role="group" aria-label="Reading options">
-<span class="rt-label">Text</span>
-<button type="button" data-font-dec aria-label="Decrease text size">A−</button>
-<button type="button" data-font-reset aria-label="Reset text size">100%</button>
-<button type="button" data-font-inc aria-label="Increase text size">A+</button>
-<span class="rt-sep"></span>
-<button type="button" data-font="serif">Serif</button>
-<button type="button" data-font="sans">Sans</button>
-<button type="button" data-font="mono">Mono</button>
-<span class="rt-sep"></span>
-<button type="button" data-spacing aria-pressed="false">Spacing</button>
-<span class="rt-sep"></span>
-<button type="button" data-theme="lights-out">Lights Out</button>
-<button type="button" data-theme="dim">Dim</button>
-<button type="button" data-theme="light">Light</button>
-</div>
 <p class="body">Google has limited its Gemini Titanium cyber-defence model to a vetted access tier, restricting who can use a model built to find and fix security flaws. The gating reflects a growing tension in AI security: the same capabilities that help defenders harden systems can help attackers find the holes first, so the most powerful defensive models are becoming the most restricted.</p>
 <div class="why-box">
 <p class="why-label">Why it matters</p>
@@ -69,41 +72,48 @@
 (function(){
   var KEY="abith-article-read";
   var art=document.querySelector("article");
-  var tools=document.querySelector(".read-tools");
-  if(!art||!tools)return;
+  var head=document.querySelector(".head-tools");
+  if(!art||!head)return;
   var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out"};
   try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)prefs=s;}catch(e){}
+  if(!prefs.theme)prefs.theme="lights-out";
+  if(!prefs.font)prefs.font="serif";
   function apply(){
-    if(!prefs.theme)prefs.theme="lights-out";
     art.classList.toggle("font-sans",prefs.font==="sans");
     art.classList.toggle("font-mono",prefs.font==="mono");
     art.classList.toggle("relaxed",!!prefs.relaxed);
     art.style.setProperty("--afs",prefs.scale.toFixed(2));
-    var r=tools.querySelector("[data-font-reset]");
-    if(r)r.textContent=Math.round(prefs.scale*100)+"%";
-    tools.querySelectorAll("[data-font]").forEach(function(b){
-      b.classList.toggle("active",b.getAttribute("data-font")===prefs.font);
-    });
-    var sp=tools.querySelector("[data-spacing]");
-    if(sp){sp.setAttribute("aria-pressed",prefs.relaxed?"true":"false");sp.classList.toggle("active",!!prefs.relaxed);}
     document.documentElement.setAttribute("data-theme",prefs.theme);
-    tools.querySelectorAll("[data-theme]").forEach(function(b){
-      b.classList.toggle("active",b.getAttribute("data-theme")===prefs.theme);
+    var fs=head.querySelector("#fontSelect");
+    if(fs)fs.value=prefs.font;
+    var r=head.querySelector("[data-font-reset]");
+    if(r)r.textContent=Math.round(prefs.scale*100)+"%";
+    var sp=head.querySelector("[data-spacing]");
+    if(sp){sp.setAttribute("aria-pressed",prefs.relaxed?"true":"false");sp.classList.toggle("active",!!prefs.relaxed);}
+    head.querySelectorAll("[data-mode]").forEach(function(b){
+      b.classList.toggle("active",b.getAttribute("data-mode")===prefs.theme);
     });
     try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}
   }
-  tools.addEventListener("click",function(e){
+  var pop=head.querySelector("#themePop");
+  var tbtn=head.querySelector("#themeBtn");
+  function closePop(){pop.classList.remove("open");tbtn.setAttribute("aria-expanded","false");}
+  function togglePop(){var open=pop.classList.toggle("open");tbtn.setAttribute("aria-expanded",open?"true":"false");}
+  head.querySelector("#fontSelect").addEventListener("change",function(e){prefs.font=e.target.value;apply();});
+  head.addEventListener("click",function(e){
     var b=e.target.closest("button");
     if(!b)return;
     if(b.hasAttribute("data-font-dec"))prefs.scale=Math.max(.8,+(prefs.scale-.1).toFixed(2));
     else if(b.hasAttribute("data-font-inc"))prefs.scale=Math.min(1.5,+(prefs.scale+.1).toFixed(2));
     else if(b.hasAttribute("data-font-reset"))prefs.scale=1;
-    else if(b.hasAttribute("data-font"))prefs.font=b.getAttribute("data-font");
     else if(b.hasAttribute("data-spacing"))prefs.relaxed=!prefs.relaxed;
-    else if(b.hasAttribute("data-theme"))prefs.theme=b.getAttribute("data-theme");
+    else if(b.hasAttribute("data-mode")){prefs.theme=b.getAttribute("data-mode");closePop();}
+    else if(b.id==="themeBtn"){togglePop();return;}
     else return;
     apply();
   });
+  document.addEventListener("click",function(e){if(!head.contains(e.target))closePop();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closePop();});
   apply();
 })();
 </script>
