@@ -63,7 +63,7 @@ img{max-width:100%;display:block}
 .article-pad .deck{text-align:center;font-style:italic}
 .article-byline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 0;margin-top:22px}
 .prose{font-family:var(--reader-font);font-size:calc(var(--reader-fsize) * var(--reader-scale));line-height:var(--reader-lh);color:var(--soft);margin-top:24px}
-.prose p{margin:0 0 1.1em}
+.prose p{margin:0 0 1.1em;text-align:justify;hyphens:auto}
 .prose > p:first-of-type::first-letter{font-family:var(--display);font-weight:900;font-size:3.3em;float:left;line-height:.82;padding:5px 10px 0 0;color:var(--ink)}
 .prose h3{color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.32em;margin:1.5em 0 .5em;line-height:1.25}
 .prose strong{color:var(--ink)}
@@ -84,7 +84,15 @@ img{max-width:100%;display:block}
 .related-row:hover strong{color:var(--accent)}
 .detail-pad{padding:28px 32px 36px}
 .detail-pad h2{font-family:var(--display);font-weight:900;font-size:clamp(1.7rem,3.6vw,2.4rem);margin:10px 0 12px;line-height:1.15}
-.detail-pad p.body{font-family:var(--reader-font);font-size:calc(var(--reader-fsize) * var(--reader-scale));color:var(--soft);line-height:var(--reader-lh);margin:0}
+.detail-pad p.body{font-family:var(--reader-font);font-size:calc(var(--reader-fsize) * var(--reader-scale));color:var(--soft);line-height:var(--reader-lh);margin:0;text-align:justify;hyphens:auto}
+.detail-pad p.body::first-letter{font-family:var(--display);font-weight:900;font-size:3.3em;float:left;line-height:.82;padding:5px 10px 0 0;color:var(--ink)}
+/* v10: news body in two columns on desktop (magazine look, like v7) —
+   the stories are ~500 words now, so the columns fill; blog stays
+   single column. */
+@media (min-width:1024px){
+  .detail-pad p.body{columns:2;column-gap:28px}
+  .detail-pad h3,.detail-pad blockquote,.detail-pad ul{break-inside:avoid}
+}
 .toast{position:fixed;left:50%;bottom:calc(26px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));transform:translate(-50%,16px);background:var(--ink);color:var(--paper);padding:10px 20px;font-size:.88rem;font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:320}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .kicker{font-family:var(--sans);font-size:.7rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin:0}
