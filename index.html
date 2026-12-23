@@ -227,13 +227,11 @@ main{ min-height:60vh; }
 .chips button{ padding:9px 14px; font-size:.85rem; font-weight:600; color:var(--soft); border-right:1px solid var(--line); }
 .chips button:hover{ color:var(--accent); }
 .chips button.active{ color:var(--ink); font-weight:800; box-shadow:inset 0 -3px 0 var(--accent); }
-.index-list{ padding-bottom:36px; }
-.story-row{ display:grid; grid-template-columns:minmax(0,1fr) 190px; gap:24px; width:100%; text-align:left; padding:20px 0; border-bottom:1px solid var(--line); align-items:start; }
-.story-row h3{ font-family:var(--display); font-weight:700; font-size:1.45rem; line-height:1.2; margin:7px 0 7px; color:var(--ink); }
+.index-list{ display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; padding-bottom:36px; }
+.story-row{ display:block; width:100%; text-align:left; padding:18px 20px 16px; border:1px solid var(--line); background:var(--panel); }
+.story-row h3{ font-family:var(--display); font-weight:700; font-size:1.22rem; line-height:1.25; margin:7px 0 6px; color:var(--ink); }
 .story-row:hover h3{ color:var(--accent); }
 .story-row p{ font-family:var(--serif); font-size:.98rem; color:var(--soft); margin:0; }
-.story-row .sthumb{ aspect-ratio:4/3; overflow:hidden; background:var(--panel2); }
-.story-row .sthumb img{ width:100%; height:100%; object-fit:cover; }
 .grid-view{ display:grid; grid-template-columns:repeat(3,1fr); gap:0; padding-bottom:36px; }
 .grid-card{ text-align:left; padding:20px 20px 22px; border-bottom:1px solid var(--line); display:block; width:100%; }
 .grid-card .gthumb{ aspect-ratio:16/10; overflow:hidden; background:var(--panel2); margin-bottom:13px; }
@@ -275,14 +273,12 @@ main{ min-height:60vh; }
 .why-box .why-label{ font-size:.7rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin:0 0 8px; }
 .why-box p{ font-family:var(--serif); font-size:1rem; line-height:1.55; color:var(--ink); margin:0; }
 .news-cols{ display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:0; margin-top:6px; }
-.news-main{ padding-right:28px; }
+.news-main{ display:grid; grid-template-columns:1fr 1fr; gap:20px 24px; padding-right:28px; }
 .news-side{ border-left:1px solid var(--line); padding:20px 0 30px 28px; }
-.news-row{ display:block; width:100%; text-align:left; padding:19px 0; border-bottom:1px solid var(--line); }
-.news-row h3{ font-family:var(--display); font-weight:700; font-size:1.35rem; line-height:1.22; margin:7px 0 7px; color:var(--ink); }
+.news-row{ display:block; width:100%; text-align:left; padding:18px 20px 16px; border:1px solid var(--line); background:var(--panel); }
+.news-row h3{ font-family:var(--display); font-weight:700; font-size:1.22rem; line-height:1.25; margin:7px 0 6px; color:var(--ink); }
 .news-row:hover h3{ color:var(--accent); }
 .news-row p{ font-family:var(--serif); font-size:.96rem; color:var(--soft); margin:0; }
-.news-row .why-line{ font-size:.86rem; color:var(--muted); margin-top:9px; font-family:var(--sans); }
-.news-row .why-line strong{ color:var(--ink); }
 .side-index{ list-style:none; margin:6px 0 26px; padding:0; }
 .side-index li{ border-top:1px solid var(--line); }
 .side-index button{ display:flex; justify-content:space-between; width:100%; text-align:left; padding:10px 0; font-size:.92rem; font-weight:600; color:var(--soft); }
@@ -789,7 +785,7 @@ footer{ margin-top:20px; }
   .more-row{ grid-template-columns:1fr; }
   .more-row .rail-story{ padding:18px 0 20px; }
   .more-row .rail-story + .rail-story{ border-left:0; border-top:1px solid var(--line); }
-  .story-row{ grid-template-columns:minmax(0,1fr) 104px; gap:14px; }
+  .news-main{ grid-template-columns:1fr; } .index-list{ grid-template-columns:1fr; }
   .story-row h3{ font-size:1.2rem; }
   .grid-view{ grid-template-columns:1fr; }
   .news-lead{ grid-template-columns:1fr; }
@@ -1244,7 +1240,7 @@ function blogHTML(){
     }).join("") + '</div>';
   } else {
     bodyHTML = '<div class="index-list">' + list.map(function(a){
-      return '<a class="story-row" href="' + blogURL(a) + '" target="_blank" rel="noopener"><span><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><span class="meta" style="display:block;margin-top:9px">By Abith Ahamed · ' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</span></span><span class="sthumb"><img src="' + esc(imgSrc(a.img)) + '" alt="" loading="lazy"></span></a>';
+      return '<a class="story-row" href="' + blogURL(a) + '" target="_blank" rel="noopener"><span class="kicker">' + esc(a.cat) + '</span><h3>' + esc(a.title) + '</h3><p class="clamp3">' + esc(a.desc) + '</p><span class="meta" style="display:block;margin-top:9px">' + dateFmt(a.date) + ' · ' + esc(a.readTime) + '</span></a>';
     }).join("") + '</div>';
   }
 
@@ -1319,7 +1315,7 @@ function newsHTML(){
      right where the Why it matters panel was — no Why it matters here. */
   var leadHTML = lead ? '<div class="news-lead"><a class="news-lead-main" href="' + newsURL(lead) + '" target="_blank" rel="noopener"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="clamp4">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></a>' + hotHTML + '</div>' : '';
   var mainRows = rest.map(function(n){
-    return '<a class="news-row" href="' + newsURL(n) + '" target="_blank" rel="noopener"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp4">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p><p class="why-line"><strong>Why it matters:</strong> ' + esc(n.why) + '</p></a>';
+    return '<a class="news-row" href="' + newsURL(n) + '" target="_blank" rel="noopener"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp3">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p></a>';
   }).join("");
   /* Today's date, computed at render so both boxes below roll forward
      every day on their own — no fixed date anywhere. The benchmark
