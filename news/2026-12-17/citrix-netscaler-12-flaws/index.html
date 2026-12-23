@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="dark light" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>Citrix patches 12 NetScaler flaws, led by an unauthenticated authentication bypass — ABIDH TECH</title>
 <meta name="description" content="Citrix has patched twelve flaws in its NetScaler application delivery and gateway products, led by an unauthenticated authentication bypass in its service…" />
@@ -48,6 +48,10 @@
 <button type="button" data-font="mono">Mono</button>
 <span class="rt-sep"></span>
 <button type="button" data-spacing aria-pressed="false">Spacing</button>
+<span class="rt-sep"></span>
+<button type="button" data-theme="lights-out">Lights Out</button>
+<button type="button" data-theme="dim">Dim</button>
+<button type="button" data-theme="light">Light</button>
 </div>
 <p class="body">Citrix has patched twelve flaws in its NetScaler application delivery and gateway products, led by an unauthenticated authentication bypass in its service virtual machine rated 9.4 out of 10, alongside several other critical issues. NetScaler appliances sit at the edge of countless corporate networks, so the fixes are being treated as urgent even though exploitation has not yet been confirmed.</p>
 <div class="why-box">
@@ -67,9 +71,10 @@
   var art=document.querySelector("article");
   var tools=document.querySelector(".read-tools");
   if(!art||!tools)return;
-  var prefs={font:"serif",scale:1,relaxed:false};
+  var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out"};
   try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)prefs=s;}catch(e){}
   function apply(){
+    if(!prefs.theme)prefs.theme="lights-out";
     art.classList.toggle("font-sans",prefs.font==="sans");
     art.classList.toggle("font-mono",prefs.font==="mono");
     art.classList.toggle("relaxed",!!prefs.relaxed);
@@ -81,6 +86,10 @@
     });
     var sp=tools.querySelector("[data-spacing]");
     if(sp){sp.setAttribute("aria-pressed",prefs.relaxed?"true":"false");sp.classList.toggle("active",!!prefs.relaxed);}
+    document.documentElement.setAttribute("data-theme",prefs.theme);
+    tools.querySelectorAll("[data-theme]").forEach(function(b){
+      b.classList.toggle("active",b.getAttribute("data-theme")===prefs.theme);
+    });
     try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}
   }
   tools.addEventListener("click",function(e){
@@ -91,6 +100,7 @@
     else if(b.hasAttribute("data-font-reset"))prefs.scale=1;
     else if(b.hasAttribute("data-font"))prefs.font=b.getAttribute("data-font");
     else if(b.hasAttribute("data-spacing"))prefs.relaxed=!prefs.relaxed;
+    else if(b.hasAttribute("data-theme"))prefs.theme=b.getAttribute("data-theme");
     else return;
     apply();
   });

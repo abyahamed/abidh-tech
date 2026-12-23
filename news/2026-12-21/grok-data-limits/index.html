@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="dark" />
+<meta name="color-scheme" content="dark light" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <title>Grok&#x27;s next model is due this week — and usage now depends on your data — ABIDH TECH</title>
 <meta name="description" content="The head of xAI has told Grok subscribers that usage limits will follow a simple rule: either the revenue from a user at least breaks even, or the user…" />
@@ -48,6 +48,10 @@
 <button type="button" data-font="mono">Mono</button>
 <span class="rt-sep"></span>
 <button type="button" data-spacing aria-pressed="false">Spacing</button>
+<span class="rt-sep"></span>
+<button type="button" data-theme="lights-out">Lights Out</button>
+<button type="button" data-theme="dim">Dim</button>
+<button type="button" data-theme="light">Light</button>
 </div>
 <p class="body">The head of xAI has told Grok subscribers that usage limits will follow a simple rule: either the revenue from a user at least breaks even, or the user must allow Grok to train on their data. The next model, Grok 4.8, a 1.7-trillion-parameter model, is still due in the week of 21 December, but it has not launched yet — there are no release notes, benchmarks, pricing or model identifier published, and the current flagship remains Grok 4.7.</p>
 <div class="why-box">
@@ -67,9 +71,10 @@
   var art=document.querySelector("article");
   var tools=document.querySelector(".read-tools");
   if(!art||!tools)return;
-  var prefs={font:"serif",scale:1,relaxed:false};
+  var prefs={font:"serif",scale:1,relaxed:false,theme:"lights-out"};
   try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s)prefs=s;}catch(e){}
   function apply(){
+    if(!prefs.theme)prefs.theme="lights-out";
     art.classList.toggle("font-sans",prefs.font==="sans");
     art.classList.toggle("font-mono",prefs.font==="mono");
     art.classList.toggle("relaxed",!!prefs.relaxed);
@@ -81,6 +86,10 @@
     });
     var sp=tools.querySelector("[data-spacing]");
     if(sp){sp.setAttribute("aria-pressed",prefs.relaxed?"true":"false");sp.classList.toggle("active",!!prefs.relaxed);}
+    document.documentElement.setAttribute("data-theme",prefs.theme);
+    tools.querySelectorAll("[data-theme]").forEach(function(b){
+      b.classList.toggle("active",b.getAttribute("data-theme")===prefs.theme);
+    });
     try{localStorage.setItem(KEY,JSON.stringify(prefs));}catch(e){}
   }
   tools.addEventListener("click",function(e){
@@ -91,6 +100,7 @@
     else if(b.hasAttribute("data-font-reset"))prefs.scale=1;
     else if(b.hasAttribute("data-font"))prefs.font=b.getAttribute("data-font");
     else if(b.hasAttribute("data-spacing"))prefs.relaxed=!prefs.relaxed;
+    else if(b.hasAttribute("data-theme"))prefs.theme=b.getAttribute("data-theme");
     else return;
     apply();
   });
