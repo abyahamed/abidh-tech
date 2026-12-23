@@ -1317,7 +1317,7 @@ function newsHTML(){
     }).join("") + '</div></section>';
   /* Top Story: text on the left (opens the story), Hot News box on the
      right where the Why it matters panel was — no Why it matters here. */
-  var leadHTML = lead ? '<div class="news-lead"><a class="news-lead-main" href="' + newsURL(lead) + '" target="_blank" rel="noopener"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="sum">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></a>' + hotHTML + '</div>' : '';
+  var leadHTML = lead ? '<div class="news-lead"><a class="news-lead-main" href="' + newsURL(lead) + '" target="_blank" rel="noopener"><span class="kicker">Top story · ' + esc(lead.cat) + '</span><h2>' + esc(lead.title) + '</h2><p class="clamp4">' + esc(lead.summary) + '</p><p class="meta" style="margin-top:14px">' + dateFmt(lead.date) + '</p><span class="read-link">Read story →</span></a>' + hotHTML + '</div>' : '';
   var mainRows = rest.map(function(n){
     return '<a class="news-row" href="' + newsURL(n) + '" target="_blank" rel="noopener"><span class="kicker">' + esc(n.cat) + '</span><h3>' + esc(n.title) + '</h3><p class="clamp4">' + esc(n.summary) + '</p><p class="meta" style="margin-top:9px">' + dateFmt(n.date) + '</p><p class="why-line"><strong>Why it matters:</strong> ' + esc(n.why) + '</p></a>';
   }).join("");
