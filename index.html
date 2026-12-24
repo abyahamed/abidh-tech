@@ -1104,7 +1104,7 @@ function dateFmt(iso){ var d = new Date(iso + "T00:00:00"); return isNaN(d) ? is
 function plain(html){ return String(html||"").replace(/<[^>]+>/g," "); }
 function imgSrc(s){ return s; }
 
-var state = { view:"blog", cat:"All", q:"", sort:"new", layout:"index",
+var state = { view:"blog", cat:"All", q:"", sort:"new", layout:"grid",
   newsCat:"All", newsQ:"", newsSort:"new",
   pfQ:"", pfType:"all", leadIdx:0, currentSlug:null, currentNewsId:null, csOpen:false };
 var main = document.getElementById("content");
