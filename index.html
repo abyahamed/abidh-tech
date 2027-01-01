@@ -1066,7 +1066,7 @@ footer{ margin-top:20px; }
           <li><a href="https://x.com/abithahamed_" target="_blank" rel="noopener"><strong>X / @abithahamed_</strong></a></li>
           <li><a href="https://www.linkedin.com/in/abith-ahamed" target="_blank" rel="noopener"><strong>LinkedIn</strong></a></li>
           <li><a href="https://abithahamed.medium.com/" target="_blank" rel="noopener"><strong>Medium</strong></a></li>
-          <li><a href="mailto:abithahamed.abm@gmail.com"><strong>Email</strong></a></li>
+          <li><a href="mailto:&#97;&#98;&#105;&#116;&#104;&#97;&#104;&#97;&#109;&#101;&#100;&#46;&#97;&#98;&#109;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;"><strong>Email</strong></a></li>
         </ul>
       </div>
     </div>
@@ -1159,12 +1159,12 @@ function csResolveChatUrl(){
   csUrlProbeStarted = true;
   var ctrl = ("AbortController" in window) ? new AbortController() : null;
   var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 4000) : null;
-  fetch("https://anonymouschat.is-a.dev/", ctrl ? { signal: ctrl.signal } : {})
+  fetch("https://abyahamed.github.io/anonymous-chat/", ctrl ? { signal: ctrl.signal } : {})
     .then(function(r){ if (!r.ok) throw new Error("subdomain not serving the chat"); return r.text(); })
     .then(function(html){
       if (timer) clearTimeout(timer);
       if (!/Anonymous Chat/i.test(html)) return;
-      CS_CHAT_URL = "https://anonymouschat.is-a.dev/";
+      CS_CHAT_URL = "https://abyahamed.github.io/anonymous-chat/";
       document.querySelectorAll("[data-cs-chat-link]").forEach(function(a){ a.href = CS_CHAT_URL; });
     })
     .catch(function(){ if (timer) clearTimeout(timer); });
@@ -1426,7 +1426,7 @@ function portfolioHTML(){
   var html = '<div class="pf-head"><p class="kicker">Portfolio</p><h1 class="pf-name">Abith Ahamed</h1>' +
     '<p class="pf-role">Infrastructure, cloud security, and technology risk.</p>' +
     '<p class="pf-bio">I design, build, and run the security and infrastructure behind systems that have to stay up. My hands-on work spans technology risk, cloud security, hybrid identity, and resilient network architecture—keeping critical environments hardened and scalable. Alongside enterprise engineering, I actively research quantum computing and quantum cryptography, exploring post-quantum security and next-generation key distribution.</p>' +
-    '<div class="pf-contact"><a href="mailto:abithahamed.abm@gmail.com">abithahamed.abm@gmail.com</a><a href="https://x.com/abithahamed_" target="_blank" rel="noopener">@abithahamed_</a><button type="button" data-view="lab">Open the quantum key lab →</button></div></div>' +
+    '<div class="pf-contact"><a href="mailto:&#97;&#98;&#105;&#116;&#104;&#97;&#104;&#97;&#109;&#101;&#100;&#46;&#97;&#98;&#109;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;">&#97;&#98;&#105;&#116;&#104;&#97;&#104;&#97;&#109;&#101;&#100;&#46;&#97;&#98;&#109;&#64;&#103;&#109;&#97;&#105;&#108;&#46;&#99;&#111;&#109;</a><a href="https://x.com/abithahamed_" target="_blank" rel="noopener">@abithahamed_</a><button type="button" data-view="lab">Open the quantum key lab →</button></div></div>' +
     '<div class="toolbar" style="margin-top:26px"><div class="controls"><input id="pfQ" type="search" placeholder="Filter the portfolio…" value="' + esc(state.pfQ) + '" aria-label="Filter portfolio"></div></div>' +
     '<div class="chips" role="group" aria-label="Filter portfolio by type">' + types.map(function(x){ return '<button type="button" data-pftype="' + x[0] + '" class="' + (t===x[0]?"active":"") + '">' + x[1] + '</button>'; }).join("") + '</div>';
 
